@@ -1,0 +1,68 @@
+# .gitignore imposé par le développeur — posé à l'identique par project-init.
+
+# --- Dépendances ---------------------------------------------------------------
+/node_modules
+.pnpm-store/
+
+# --- Build et cache Next.js ----------------------------------------------------
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Tests ---------------------------------------------------------------------
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# --- Déploiement ---------------------------------------------------------------
+.vercel
+
+# --- Logs (peuvent contenir des données personnelles ou des secrets) -----------
+*.log
+logs/
+
+# --- Variables d'environnement : secrets ---------------------------------------
+# Tous les fichiers .env sont ignorés, sauf le modèle sans valeurs.
+.env
+.env.*
+!.env.example
+
+# --- Clés, certificats et identifiants -----------------------------------------
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+secrets/
+*.secret
+
+# --- Bases de données locales et exports ---------------------------------------
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+
+# --- Fichiers Claude -----------------------------------------------------------
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
+
+# --- Livrables du pipeline et design source ------------------------------------
+/doc/
+/design.zip
+
+# --- Système -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
