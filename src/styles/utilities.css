@@ -1,0 +1,26 @@
+/* Utilities built from the design tokens only (no raw values). */
+
+/* Black panels that open while scrolling: --k goes from 0 to 1 (pages-tel.js),
+   the sides are cut by up to 14 px and the corners lose their radius. */
+@utility clip-opening {
+  clip-path: inset(
+    0 calc((1 - var(--k, 1)) * var(--panel-inset)) round calc((1 - var(--k, 1)) * var(--radius-panel))
+  );
+}
+
+/* Highlight that follows the lines of the rotating word (box-decoration-break). */
+@utility decoration-clone {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Bricolage Grotesque at its 96 optical size, the instance asked by the design. */
+@utility opsz-96 {
+  font-variation-settings: "opsz" 96;
+}
+
+/* Outlined figures (the 404 in the background of the not-found page). */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: var(--outline-width) var(--color-green);
+}

@@ -1,0 +1,185 @@
+/* Animated screen at the top of the home page (hero-anim-v6.css of the design).
+   Inside the screen, 1em is a hundredth of the screen width. */
+.hero-scene { --hero-bar: #fbfaf7; }
+.o-scene { --trait: var(--color-night); --fond: var(--color-paper); --vert: var(--color-green); }
+
+/* ----- L'ordinateur dessiné ----- */
+.o-scene .fenetre.ordi { position: relative; width: 100%; margin: 30px 0 0; aspect-ratio: 1000 / 830; overflow: visible; background: none; border-radius: 0; box-shadow: none; }
+.ordi-dessin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ordi-dessin .t { fill: none; stroke: var(--trait); stroke-width: var(--ep, 5); stroke-linecap: round; stroke-linejoin: round; }
+.ordi-dessin .p { fill: var(--fond); }
+.ordi-dessin .h { stroke: var(--trait); stroke-width: 2.2; }
+.souris-bureau { transition: transform .08s linear; }
+.o-scene .fenetre-bar.muet { display: none; }
+
+.ordi-ecran { position: absolute; left: 11.2%; top: 6.27%; width: 77.6%; container-type: inline-size; border-radius: 2px; box-shadow: 0 0 0 2.5px var(--trait); }
+.e-barre { position: relative; z-index: 3; display: flex; align-items: center; gap: .9em; height: 4.6em; padding: 0 1.6em; background: var(--hero-bar); border-bottom: 1px solid rgb(from var(--color-night) r g b / .14); font-size: 1cqw; color: var(--color-night); }
+.e-barre i { width: 1.1em; height: 1.1em; border: 1px solid rgb(from var(--color-night) r g b / .45); border-radius: 50%; }
+.e-adr { flex: 1; max-width: 44em; margin-left: 1.2em; height: 2.7em; display: flex; align-items: center; padding: 0 1.2em; border-radius: .5em; background: rgb(from var(--color-night) r g b / .06); font-size: 1.5em; white-space: nowrap; overflow: hidden; }
+.e-adr b { font-weight: 600; color: var(--color-green-deep); }
+.e-adr::after { content: ""; width: 1.5px; height: 1.1em; margin-left: 1px; background: var(--color-green); animation: hb-caret 1s steps(1) infinite; }
+@keyframes hb-caret { 50% { opacity: 0; } }
+.publier { margin-left: auto; padding: .55em 1.1em; background: var(--color-night); color: var(--color-cream); font-size: 1.4em; font-weight: 600; white-space: nowrap; transition: background-color .3s ease, color .3s ease, opacity .4s ease; }
+.publier.fait { background: var(--color-green); color: var(--color-night); }
+.publier.cache { opacity: 0; }
+
+.vue { position: relative; height: 60em; font-size: 1cqw; perspective: 1500px; perspective-origin: 50% -10%; }
+.vue.ferme { overflow: hidden; }
+.defile { position: absolute; inset: 0; overflow: hidden; background: var(--color-white); }
+
+/* ----- Le site construit ----- */
+.site { position: absolute; left: 0; top: 0; width: 100em; height: 104em; color: var(--color-night); --c: var(--color-night); --l: #e9e8e3; font-family: var(--font-schibsted), Helvetica, Arial, sans-serif; will-change: transform; }
+.site > * { position: absolute; }
+.inonde { inset: 0 0 auto 0; height: 60em; }
+.s-nav { left: 0; right: 0; top: 0; height: 8em; display: flex; align-items: center; gap: 3em; padding: 0 6em; }
+.s-logo { margin-right: auto; font-size: 2.3em; color: var(--c); transition: color .6s ease; }
+.s-tabs { display: flex; gap: 2.6em; font-size: 1.45em; font-weight: 500; }
+.s-gauche { left: 6em; top: 15em; width: 47em; transition: left .9s cubic-bezier(.6, 0, .2, 1), width .9s cubic-bezier(.6, 0, .2, 1); }
+.site.edition .s-gauche { left: 15em; width: 40em; }
+.s-titre { font-size: 7em; font-weight: 600; line-height: .98; letter-spacing: -.035em; min-height: .98em; color: var(--color-night); }
+.s-ligne { margin-top: 1.1em; font-size: 2em; font-weight: 500; color: var(--c); transition: color .6s ease; }
+.s-p { margin-top: .6em; max-width: 24em; font-size: 1.65em; line-height: 1.4; }
+.s-bouton { display: inline-block; margin-top: 1.6em; padding: .8em 1.3em; background: var(--c); color: var(--color-white); font-size: 1.6em; font-weight: 600; transition: background-color .6s ease; }
+
+/* Les typographies propres à chaque site */
+.f-cormorant .s-titre, .f-cormorant .s-logo, .pol.f-cormorant { font-family: var(--font-hero-cormorant), Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.02em; }
+.f-cormorant .s-titre { font-size: 10em; line-height: .86; }
+.f-jost .s-titre, .f-jost .s-logo, .pol.f-jost { font-family: var(--font-hero-jost), Helvetica, sans-serif; font-weight: 380; letter-spacing: -.03em; }
+.f-jost .s-titre { font-size: 7.6em; line-height: .96; }
+.f-archivo .s-titre, .f-archivo .s-logo, .pol.f-archivo { font-family: var(--font-hero-archivo), Helvetica, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; }
+.f-archivo .s-titre { font-size: 6.6em; line-height: .92; }
+.f-anton .s-titre, .f-anton .s-logo, .pol.f-anton { font-family: var(--font-hero-anton), Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+.f-anton .s-titre { font-size: 10.5em; line-height: .9; }
+.site[class*="f-"] .s-titre { color: var(--c); transition: color .6s ease; }
+.site.f-neutre .s-titre { color: var(--color-night); }
+
+/* Le bloc d'informations, à droite */
+.s-bloc { right: 6em; top: 11em; width: 34em; height: 40em; padding: 3.6em 3.6em 3em; display: flex; flex-direction: column; background: var(--c); color: var(--color-white); transition: background-color .6s ease, color .6s ease; }
+.s-bloc h4 { margin: 0 0 1.2em; font-size: 4.2em; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+.f-cormorant .s-bloc h4 { font-family: var(--font-hero-cormorant), Georgia, serif; font-style: italic; font-weight: 500; font-size: 5em; }
+.f-jost .s-bloc h4 { font-family: var(--font-hero-jost), Helvetica, sans-serif; font-weight: 380; }
+.f-archivo .s-bloc h4 { font-family: var(--font-hero-archivo), Helvetica, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 3.6em; }
+.f-anton .s-bloc h4 { font-family: var(--font-hero-anton), Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 5em; }
+.s-bloc dl { margin: 0; }
+.s-bloc dl > div { display: flex; justify-content: space-between; gap: 1em; padding: .8em 0; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); font-size: 1.6em; }
+.s-bloc dt { font-weight: 500; }
+.s-bloc dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.s-bloc p { margin-top: auto; font-size: 1.5em; }
+.site .s-bloc.r { opacity: 1; transform: none; clip-path: inset(50% 50% 50% 50%); transition: clip-path .7s cubic-bezier(.6, 0, .2, 1), background-color .6s ease, color .6s ease; }
+.site .s-bloc.r.on { clip-path: inset(0); }
+
+/* Les trois façons de poser la couleur, jamais en fond beige */
+/* Blanc : le fond reste blanc, la couleur est sur le titre, le bouton et le bloc */
+/* Couleur : tout le fond prend la couleur, les textes passent en blanc, le bloc devient blanc */
+.site.m-couleur.teinte .s-titre, .site.m-couleur.teinte .s-logo, .site.m-couleur.teinte .s-tabs, .site.m-couleur.teinte .s-ligne, .site.m-couleur.teinte .s-p { color: var(--color-white); }
+.site.m-couleur.teinte .s-bouton { background: var(--color-white); color: var(--c); }
+.site.m-couleur.teinte .s-bloc { background: var(--color-white); color: var(--color-night); }
+.site.m-couleur.teinte .s-bloc h4 { color: var(--c); }
+/* Noir : le fond devient presque noir, comme ClickSansBug, la couleur du site reste sur le bouton et le bloc */
+.site.m-noir.teinte .s-titre, .site.m-noir.teinte .s-logo, .site.m-noir.teinte .s-tabs, .site.m-noir.teinte .s-p { color: var(--color-cream); }
+.site.m-noir.teinte .s-ligne { color: color-mix(in srgb, var(--c) 45%, var(--color-white)); }
+.site .s-tabs, .site .s-p { transition: color .6s ease, opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+
+/* Le visiteur peut toucher l'écran une fois le site posé */
+.vue.ferme { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.onde-couleur { z-index: 5; width: 8em; height: 8em; margin: -4em 0 0 -4em; border: .5em solid; border-radius: 50%; pointer-events: none; }
+
+/* Les morceaux qui arrivent */
+.site .r { opacity: 0; transform: translateY(.8em); transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), color .6s ease; }
+.site .r.on { opacity: 1; transform: none; }
+.site .s-bouton.r { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); transition: clip-path .55s cubic-bezier(.6, 0, .2, 1), background-color .6s ease; }
+.site .s-bouton.r.on { clip-path: inset(0); }
+.trace { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.dessine .trace { animation: hb-trace var(--dur, 1.2s) cubic-bezier(.45, 0, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 1ms); }
+@keyframes hb-trace { to { stroke-dashoffset: 0; } }
+
+/* ----- Les feuilles en l'air, avec le plan ----- */
+.pile { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 60%; pointer-events: none; }
+.feuille { position: absolute; inset: 0; background: rgb(from var(--hero-bar) r g b / var(--opa, .9)); outline: 1.5px solid rgb(from var(--color-green) r g b / var(--bord, 1)); transition: background-color .5s ease, outline-color .5s ease; }
+.feuille svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.feuille .col { stroke: var(--color-green); stroke-width: .16; transition: opacity .6s ease; }
+.feuille .bloc { fill: none; stroke: var(--color-green); stroke-width: .34; transition: opacity .5s ease; }
+.feuille .x, .feuille .ligne { stroke: var(--color-green); stroke-width: .16; fill: none; transition: opacity .5s ease; }
+.feuille .gri { stroke: var(--color-green-deep); stroke-width: .62; fill: none; stroke-linecap: round; transition: opacity .5s ease; }
+.feuille .parti { opacity: 0; }
+.pile.plat .feuille { --opa: 0; --bord: 0; }
+
+/* ----- Les outils : palette, choix de police, curseur, notification ----- */
+.outils { position: absolute; inset: 0; pointer-events: none; }
+.outils > * { position: absolute; }
+.palette { left: 2em; top: 11em; z-index: 3; width: 8.4em; display: grid; gap: .9em; padding: 1.1em; background: var(--color-white); border: 1px solid rgb(from var(--color-night) r g b / .22); box-shadow: 0 .6em 1.6em -.8em rgb(0 0 0 / .35); transform: translateX(-13em); opacity: 0; transition: transform .7s cubic-bezier(.6, 0, .2, 1), opacity .5s ease; }
+.palette.on { transform: none; opacity: 1; }
+.palette .o { display: grid; place-items: center; height: 5.2em; border: 1px solid rgb(from var(--color-night) r g b / .16); transition: background-color .2s ease, border-color .2s ease; }
+.palette .o svg { width: 3em; height: 3em; fill: none; stroke: var(--color-night); stroke-width: 1.6; stroke-linecap: round; }
+.palette .o.pris { background: rgb(from var(--color-green) r g b / .18); border-color: var(--color-green); }
+.palette .teintes { display: flex; justify-content: space-between; padding-top: .9em; border-top: 1px solid rgb(from var(--color-night) r g b / .16); }
+.palette .teintes i { width: 2em; height: 2em; border-radius: 50%; background: var(--t); transition: box-shadow .2s ease; }
+.palette .teintes i.pris { box-shadow: 0 0 0 .3em var(--color-white), 0 0 0 .5em var(--color-night); }
+.polices { z-index: 4; min-width: 30em; padding: .6em; background: var(--color-white); border: 1px solid rgb(from var(--color-night) r g b / .22); box-shadow: 0 1em 2.4em -1em rgb(0 0 0 / .4); color: var(--color-night); opacity: 0; transform: translateY(-.8em); transition: opacity .25s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.polices.on { opacity: 1; transform: none; }
+.polices .pol { display: block; padding: .35em .5em; font-size: 3.2em; line-height: 1.05; white-space: nowrap; transition: background-color .15s ease; }
+.polices .pol.sur { background: rgb(from var(--color-green) r g b / .2); }
+.polices .pol.f-neutre { font-family: var(--font-schibsted), Helvetica, sans-serif; font-weight: 600; letter-spacing: -.03em; }
+.selection { z-index: 2; outline: 1.5px solid var(--color-green); outline-offset: .5em; opacity: 0; transition: opacity .2s ease; }
+.selection.on { opacity: 1; }
+.selection i { position: absolute; width: 1.1em; height: 1.1em; margin: -.55em; background: var(--color-white); border: 1.5px solid var(--color-green); }
+.fantome { z-index: 4; border: 1.5px dashed var(--color-green); background: rgb(from var(--color-green) r g b / .12); opacity: 0; }
+.curseur { left: 0; top: 0; z-index: 6; width: 3.4em; height: 3.4em; opacity: 0; will-change: transform; }
+.curseur svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 20% 15%; transition: transform .12s ease; }
+.curseur.presse svg { transform: scale(.8); }
+.curseur path { fill: var(--color-night); stroke: var(--color-white); stroke-width: 1.4; stroke-linejoin: round; }
+.onde { z-index: 5; width: 4em; height: 4em; margin: -2em 0 0 -2em; border: 2px solid var(--color-green); border-radius: 50%; }
+.notif { right: 3em; bottom: 3em; z-index: 5; display: grid; grid-template-columns: auto 1fr; column-gap: 1.4em; align-items: center; padding: 1.5em 2.2em 1.5em 1.6em; background: var(--color-white); color: var(--color-night); box-shadow: 0 1.2em 3em -1.2em rgb(0 0 0 / .5), 0 0 0 1px rgb(from var(--color-night) r g b / .1); transform: translateY(150%); opacity: 0; }
+.notif svg { grid-row: 1 / 3; width: 3.6em; height: 3.6em; }
+.notif b { font-size: 1.7em; font-weight: 600; }
+.notif span { font-size: 1.5em; }
+
+/* ----- Commun aux deux : pas de panneau autour, les feuilles peuvent déborder ----- */
+.o-scene.o-bloc, .o-scene.o-epais { overflow: visible; }
+.hero .o-scene.o-bloc .fenetre.ordi, .hero .o-scene.o-epais .fenetre.ordi { box-shadow: none; transform: none; }
+
+/* ----- A : le panneau noir devient l'ordinateur ----- */
+.o-bloc .fenetre.ordi { aspect-ratio: auto; margin: 0; }
+.coque { position: relative; padding: 3.4% 3.4% 7.6%; background: var(--color-night); border-radius: 26px; }
+.coque::after { content: ""; position: absolute; left: 50%; bottom: 3.2%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--color-green); }
+.o-bloc .ordi-ecran { position: relative; left: auto; top: auto; width: 100%; box-shadow: none; }
+.o-bloc .e-barre { border-radius: 10px 10px 0 0; }
+.o-bloc .defile { border-radius: 0 0 10px 10px; }
+.pied { display: block; width: 100%; height: auto; margin-top: -1px; overflow: visible; }
+.pied .m { fill: var(--color-night); }
+
+/* ----- B : le trait très épais ----- */
+.o-scene.o-epais { --ep: 13; --trait: var(--color-night); --fond: var(--color-paper); }
+.o-epais .ordi-dessin .plein { fill: var(--color-night); }
+.o-epais .ordi-ecran { box-shadow: 0 0 0 3px var(--color-night); }
+
+@media (max-width: 1023px) {
+  .o-scene.o-bloc, .o-scene.o-epais { margin-top: 28px; padding: 0; background: none; }
+  .coque { border-radius: 18px; }
+  .o-scene.o-epais { --ep: 16; }
+}
+@media (min-width: 1024px) {
+  .o-scene.o-bloc, .o-scene.o-epais { background: none; padding: 0; }
+  .o-bloc .fenetre.ordi { max-width: none; }
+  .o-epais .fenetre.ordi { max-width: 700px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e-adr::after { animation: none; }
+}
+
+/* ----- Version 5 ----- */
+/* Le texte posé sur la couleur du site : blanc, ou presque noir sur le vert ClickSansBug */
+.s-bouton, .s-bloc { color: var(--sur, var(--color-white)); }
+
+/* ----- Version 6 ----- */
+.ordi-dessin .reflet { fill: none; stroke: var(--color-paper); stroke-width: 5; stroke-linecap: round; }
+.pied-tel { display: none; }
+@media (max-width: 1023px) {
+  .pied-ordi { display: none; }
+  .pied-tel { display: inline; }
+}
+.notif .notif-disc { fill: var(--color-green); }
+.notif .notif-tick { fill: none; stroke: var(--color-night); }
+@media (max-width: 1023px) {
+  .o-scene .ordi-ecran { overflow: hidden; }
+}

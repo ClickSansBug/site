@@ -1,0 +1,8 @@
+/* Demo sites shown at their real size inside their frames (exemples-v5.css, pages-tel.css). */
+.demo-frame[data-width="1440"] { width: 1440px; height: 900px; }
+.demo-frame[data-width="390"][data-height="844"] { width: 390px; height: 844px; }
+.demo-frame[data-width="390"][data-height="750"] { width: 390px; height: 750px; }
+.demo-frame { transform-origin: 0 0; transform: scale(var(--k, 0.5)); background: var(--color-white); }
+/* The arrow of the phone tabs nudges twice (tel/exemples/index.html). */
+.tabs-nudge { animation: tabs-nudge 1.6s ease-in-out 1s 2; }
+@keyframes tabs-nudge { 50% { transform: translateX(5px); } }

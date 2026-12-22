@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allez Hop ! · Café et tartines à Fribourg</title>
+<meta name="description" content="Café de spécialité, tartines et bonne humeur. Deux shops à Fribourg, au Bourg et à la Gare.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/assiette.webp" as="image">
+<style>
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--black:#0e0e0e;--yellow:#f5a800;--red:#d0141c;--turq:#7fc8c3;--cream:#fff6e2;--pad:clamp(16px,3.4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--yellow);color:var(--black);font-family:"Archivo",system-ui,sans-serif;font-weight:500;overflow-x:clip;line-height:1.4}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+ul{list-style:none}
+.poster{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:0}
+.red{color:var(--red)}
+.stroke{color:transparent;-webkit-text-stroke:2px currentColor}
+.sticker{border:3px solid var(--black);box-shadow:5px 6px 0 var(--black)}
+.pill{display:inline-flex;align-items:center;border:3px solid var(--black);border-radius:999px;padding:.8rem 1.5rem;font-family:"Anton",Impact,sans-serif;font-size:1.35rem;text-transform:uppercase;text-decoration:none;transition:transform .15s cubic-bezier(.3,1.7,.5,1)}
+.pill:hover{transform:rotate(-2deg) scale(1.04)}
+.b-black{background:var(--black);color:var(--yellow)}.b-cream{background:var(--cream)}
+.wrap{max-width:1280px;margin:0 auto}
+:focus-visible{outline:4px solid var(--black);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='40' viewBox='0 0 28 40'%3E%3Cpath d='M8 2h12l-2 24h-8z' fill='%23d0141c' stroke='%230e0e0e' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='33' r='5' fill='%23d0141c' stroke='%230e0e0e' stroke-width='2.5'/%3E%3C/svg%3E") 14 2,auto}
+ p,li,dd,address{cursor:text}a,button{cursor:pointer}
+}
+
+/* En-tête */
+header{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad) 0}
+.logo{font-family:"Anton",Impact,sans-serif;font-size:1.7rem;line-height:.9;text-transform:uppercase;text-decoration:none;transform:rotate(-4deg);display:inline-block;background:var(--black);color:var(--yellow);padding:.35rem .6rem .25rem}
+header nav{display:none;gap:2rem}
+header nav a{font-family:"Anton",Impact,sans-serif;font-size:1.5rem;text-transform:uppercase;text-decoration:none}
+header nav a:hover{color:var(--red)}
+.hours{font-size:.82rem;font-weight:800;text-transform:uppercase;border:3px solid var(--black);padding:.35rem .7rem;background:var(--cream)}
+
+/* Accueil */
+.hero{position:relative;padding:16px var(--pad) 40px}
+.hero-pic{position:absolute;right:-10%;top:4%;width:66%;transform:rotate(4deg);pointer-events:none}
+.hero-pic .ph{aspect-ratio:4/4.2;background:var(--cream)}
+.hero-pic .cap{display:none}
+.hero-txt{position:relative;z-index:10}
+.word-box{position:relative;padding-top:62%;container-type:inline-size}
+.word-row{display:flex;align-items:flex-end;gap:1.5cqw}
+.word-slot{position:relative;flex:none;height:23cqw;overflow:hidden;display:flex;align-items:flex-end}
+.word{position:relative;display:block;font-size:21cqw;line-height:.96;white-space:nowrap;text-shadow:5px 6px 0 var(--cream);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.word.out{transform:translateY(-105%) rotate(-4deg);transition:transform .16s ease-in}
+.word.in{transform:translateY(105%) rotate(4deg);transition:none}
+.bang-big{font-size:25cqw;line-height:.8;color:var(--red);text-shadow:5px 6px 0 var(--black)}
+.lede{margin-top:20px;max-width:22ch;font-size:1.35rem;font-weight:800;line-height:1.15}
+.etiquette{display:none;margin-bottom:14px;padding:.3rem .8rem;background:var(--black);color:var(--yellow);font-size:1.25rem;transform:rotate(-3deg)}
+.etiquette b{color:var(--red);font-weight:400}
+.fleche{display:none;position:absolute;left:46%;top:58%;width:150px;height:90px;z-index:12;fill:none;stroke:var(--black);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.horaires{margin-top:16px;font-size:.9rem;font-weight:700}
+.horaires span{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--red);vertical-align:1px}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.status{position:absolute;left:var(--pad);top:2%;z-index:20;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-9deg) scale(0);animation:pop .6s cubic-bezier(.3,1.7,.5,1) .9s forwards}
+.status.open{background:var(--red);color:var(--cream)}.status.closed{background:var(--black);color:var(--yellow)}
+.status b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:1.9rem;text-transform:uppercase;line-height:.9}
+.status small{display:block;margin-top:4px;padding:0 12px;font-size:11px;font-weight:700;line-height:1.15}
+@keyframes pop{to{transform:rotate(-9deg) scale(1)}}
+
+/* Bandeaux croisés */
+.bands{position:relative;z-index:10;height:150px;overflow:hidden;margin:0 -16px}
+.band{position:absolute;left:0;right:0;padding:8px 0;white-space:nowrap;overflow:hidden}
+.band.r{top:40px;transform:rotate(3deg);background:var(--red);color:var(--cream)}
+.band.k{top:48px;transform:rotate(-2.5deg);background:var(--black);color:var(--yellow)}
+.track{display:inline-flex;animation:mq 26s linear infinite}
+.band.r .track{animation-direction:reverse;animation-duration:30s}
+.track span{font-family:"Anton",Impact,sans-serif;font-size:2.1rem;text-transform:uppercase;padding:0 1rem;line-height:1.1}
+.track i{font-style:normal;color:var(--turq)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Le chiffre */
+.proof{background:var(--black);color:var(--cream);padding:64px var(--pad)}
+.proof .num{display:flex;align-items:flex-end;font-size:9.5rem;color:var(--yellow)}
+.proof h2{margin-top:16px;font-size:2.6rem}
+.proof p.small{margin-top:12px;font-size:.9rem;opacity:.75;max-width:46ch}
+.stamps{margin-top:40px;display:flex;flex-wrap:wrap;gap:20px}
+.stamps li{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--black)}
+.stamps li:first-child{transform:rotate(-6deg);background:var(--yellow)}
+.stamps li:nth-child(2){transform:rotate(7deg);background:var(--turq)}
+.stamps b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:2.6rem;line-height:.9}
+.stamps small{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase}
+
+/* Titres de section */
+.title{display:flex;align-items:flex-end;font-size:4rem;line-height:.85}
+.bb{display:inline-block;color:var(--red);will-change:transform}
+
+/* Les deux shops */
+.shops{padding:64px var(--pad)}
+.shop-grid{margin-top:32px;display:grid;gap:24px}
+.shop{padding:24px}
+.shop:first-child{background:var(--red);color:var(--cream)}
+.shop:last-child{background:var(--turq)}
+.shop .pics{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin:0 -8px 24px}
+.shop .pics .a{aspect-ratio:4/3.6;transform:rotate(-1.5deg)}
+.shop .pics .b{aspect-ratio:4/5.4;align-self:end;transform:rotate(3deg)}
+.shop:last-child .pics .a{transform:rotate(1.5deg)}.shop:last-child .pics .b{transform:rotate(-3deg)}
+.shop .kick{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.shop h3{margin-top:8px;font-size:3rem}
+.shop .adr{margin-top:16px;font-size:1.1rem;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.shop dl{margin-top:16px;display:grid;gap:4px;font-weight:600}
+.shop ul{margin-top:16px;display:grid;gap:4px;font-size:.95rem;font-weight:600}
+.shop ul li::before{content:"! ";font-family:"Anton",Impact,sans-serif}
+.shop .cta .pill{font-size:1.15rem;padding:.65rem 1.2rem}
+.shop:first-child .cta .b-cream{color:var(--black)}
+.no-resa{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.no-resa .poster{transform:rotate(-2deg);background:var(--black);color:var(--yellow);padding:12px 20px;font-size:1.9rem}
+.no-resa p:last-child{max-width:28rem;font-size:.95rem;font-weight:600}
+
+/* La carte */
+.menu{border-top:3px solid var(--black);border-bottom:3px solid var(--black);background:var(--cream);padding:64px var(--pad)}
+.menu .note{margin-top:12px;font-size:1.1rem;font-weight:700}
+.filters{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font-family:"Anton",Impact,sans-serif;font-size:1.25rem;text-transform:uppercase;border:3px solid var(--black);padding:.45rem 1rem;background:var(--yellow);color:var(--black)}
+.filters button[aria-pressed=true]{background:var(--black);color:var(--yellow)}
+.filters button span{color:var(--red);margin-right:.4rem}
+.dishes{margin-top:40px;display:grid;gap:40px 24px}
+.dish{position:relative;background:#fff;border-radius:22px;padding:20px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.dish:hover,.dish:focus{transform:rotate(0)!important}
+.dish[hidden]{display:none}
+.dish .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dish h4{font-size:2.4rem}
+.dish .price{flex-shrink:0;border-radius:999px;background:var(--yellow);padding:.25rem .75rem;font-size:1.25rem}
+.dish p{margin-top:8px;font-size:.95rem;line-height:1.35}
+.dish .tag{position:absolute;bottom:-16px;right:16px;transform:rotate(-8deg);border:3px solid var(--red);background:#fff;padding:.1rem .5rem;font-size:1.1rem;color:var(--red)}
+.moments{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.moments li{position:relative}
+.moments .ph{aspect-ratio:4/5}
+.moments span{position:absolute;bottom:-12px;left:8px;background:var(--yellow);padding:.15rem .5rem;font-size:.95rem}
+.extra{margin-top:64px;display:grid;gap:40px}
+.extra h3{font-size:2.6rem}
+.extra .dishes{margin-top:24px;gap:32px}
+.extra .dish h4{font-size:1.9rem}
+
+/* La bande */
+.crew{background:var(--black);color:var(--cream);padding:64px var(--pad)}
+.crew h2{font-size:3.4rem;color:var(--yellow)}
+.crew-pics{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.crew-pics .ph{aspect-ratio:4/5;border:3px solid var(--cream)}
+.crew-end{margin-top:56px;display:grid;gap:32px;align-items:end}
+.crew-end .insta{display:block;font-size:3rem;text-decoration:none;word-break:break-all}
+.crew-end .insta:hover{color:var(--yellow)}
+.join{background:var(--red);color:var(--cream);padding:24px}
+.join p:first-child{font-size:2.4rem}
+.join p:last-child{margin-top:8px;font-size:.95rem;font-weight:600}
+
+/* Pied de page */
+footer{padding:56px var(--pad) 110px}
+.foot{display:grid;gap:32px}
+.foot address{font-style:normal;font-size:.95rem;font-weight:600;line-height:1.6}
+.foot address .poster{font-size:1.9rem;display:block;margin-bottom:6px}
+.bye{margin-top:40px;font-size:17vw;line-height:.8}
+.concept{margin-top:28px;font-size:.85rem;font-weight:600;max-width:60ch}
+
+/* Barre du pouce */
+.thumb{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--black);transform:translateY(140%);transition:transform .3s}
+.thumb.on{transform:none}
+.thumb a{font-family:"Anton",Impact,sans-serif;font-size:1.25rem;text-transform:uppercase;text-align:center;padding:14px;text-decoration:none}
+.thumb a:first-child{background:var(--black);color:var(--yellow)}.thumb a:last-child{background:var(--red);color:var(--cream)}
+
+/* Chargement */
+.loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--yellow);pointer-events:none;animation:lout 1s ease forwards}
+.loader span{font-size:9rem;color:var(--red);display:inline-block;animation:lbang .5s ease-in-out 2}
+@keyframes lout{0%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes lbang{0%,100%{transform:none}40%{transform:translateY(-38px) rotate(6deg)}60%{transform:scaleY(.9)}}
+
+@media (min-width:640px){
+ .dishes{grid-template-columns:1fr 1fr}
+ .shop h3{font-size:3.6rem}
+}
+@media (min-width:768px){
+ header{padding-top:20px}
+ header nav{display:flex}
+ .hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:16px;min-height:calc(100svh - 270px);padding-top:28px;padding-bottom:20px}
+ .word{font-size:27cqw}.word-slot{height:29cqw}.bang-big{font-size:33cqw}
+ .etiquette{display:inline-block;font-size:1.6rem}
+ .fleche{display:block}
+ .horaires{font-size:1rem}
+ .hero-pic{position:static;order:2;width:100%;max-width:520px;justify-self:end;transform:rotate(4deg);position:relative}
+ .hero-pic .ph{aspect-ratio:4/5}
+ .hero-pic .cap{display:inline-block;position:absolute;bottom:-20px;left:-6%;transform:rotate(-8deg);border:3px solid var(--black);background:var(--cream);padding:.25rem .75rem;font-size:1.5rem}
+ .hero-txt{order:1}
+ .word-box{padding-top:0;margin-right:-34%}
+ .lede{font-size:1.7rem}
+ .status{left:auto;right:3%;top:6%;width:170px;height:170px}
+ .status b{font-size:2.4rem}.status small{font-size:13px}
+ .bands{height:170px;margin-top:-10px}.band.r{top:45px}.band.k{top:52px}.track span{font-size:2.8rem}
+ .proof{padding:96px var(--pad)}
+ .proof .wrap{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:48px}
+ .proof .num{font-size:17rem}.proof h2{font-size:4.2rem}
+ .stamps{margin-top:0}.stamps li{width:190px;height:190px}.stamps b{font-size:3.4rem}
+ .title{font-size:8.5rem}
+ .shops,.menu,.crew{padding:96px var(--pad)}
+ .shop-grid{grid-template-columns:1fr 1fr}
+ .shop{padding:36px}
+ .shop .pics{margin:0 -12px 24px}
+ .shop h3{font-size:4.4rem}
+ .no-resa .poster{font-size:2.6rem}
+ .moments{grid-template-columns:repeat(4,1fr);gap:24px}
+ .moments span{font-size:1rem}
+ .extra{grid-template-columns:1fr 1fr}
+ .extra h3{font-size:3.4rem}
+ .crew h2{font-size:7rem}
+ .crew-pics{grid-template-columns:repeat(4,1fr);gap:24px}
+ .crew-end{grid-template-columns:1fr 1fr}
+ .crew-end .insta{font-size:6rem}
+ footer{padding-bottom:48px}
+ .foot{grid-template-columns:repeat(3,1fr)}
+ .bye{font-size:12.5vw}
+ .thumb{display:none}
+}
+@media (min-width:1024px){.dishes{grid-template-columns:repeat(3,1fr)}.shop h3{font-size:5.2rem}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .status{transform:rotate(-9deg)}
+ .loader{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Allez<br>Hop&nbsp;!</a>
+  <nav aria-label="Navigation principale">
+    <a href="#carte">La carte <span class="red">!</span></a>
+    <a href="#shops">Les shops <span class="red">!</span></a>
+    <a href="#bande">La bande <span class="red">!</span></a>
+  </nav>
+  <span class="hours" id="today">Tous les jours dès 7h</span>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-pic">
+    <div class="ph sticker"><img src="img/assiette.webp" alt="Une tartine dorée tendue vers l'objectif, sur une assiette bleue" width="1000" height="625" fetchpriority="high"></div>
+    <span class="cap poster">Tartine du moment <span class="red">!</span></span>
+  </div>
+  <div class="hero-txt">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Allez Hop ! Café, tartines et sourires à Fribourg !</h1>
+    <p class="etiquette poster" aria-hidden="true">Fribourg, depuis 2019 <b>!</b></p>
+    <div class="word-box" aria-hidden="true">
+      <div class="word-row">
+        <div class="word-slot"><span class="word poster" id="word">Café</span></div>
+        <span class="poster bang-big">!</span>
+      </div>
+    </div>
+    <p class="lede">Café de spécialité, tartines généreuses et bonne humeur<span class="red">&nbsp;!</span></p>
+    <div class="cta"><a class="pill b-black" href="#carte">La carte !</a><a class="pill b-cream" href="#shops">On est où ?</a></div>
+    <p class="horaires"><span aria-hidden="true"></span>Le Bourg dès 7 h, la Gare dès 6 h 30, tous les jours.</p>
+  </div>
+  <svg class="fleche" viewBox="0 0 150 90" aria-hidden="true"><path d="M6 70c30 18 80 14 118-30" /><path d="M104 36l22 2-4 22" /></svg>
+  <div class="status open sticker" id="status" role="status"><div><b>Ouvert !</b><small>Bourg et Gare · cuisine jusqu'à 15h</small></div></div>
+</section>
+
+<div class="bands" aria-hidden="true">
+  <div class="band r"><div class="track"></div></div>
+  <div class="band k"><div class="track"></div></div>
+</div>
+
+<section class="proof">
+  <div class="wrap">
+    <div>
+      <p class="poster num"><span>1000</span><span class="bb" data-bounce style="margin-left:.08em">!</span></p>
+      <h2 class="poster">Tartines par semaine <span class="red">!</span></h2>
+      <p class="small">Le pain arrive du fournil d'en face à 6h. Il ne reste jamais jusqu'au soir.</p>
+    </div>
+    <ul class="stamps">
+      <li class="sticker"><div><b>7h00</b><small>Le Bourg</small><small>tous les jours</small></div></li>
+      <li class="sticker"><div><b>6h45</b><small>La Gare</small><small>du lundi au vendredi</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="shops" id="shops">
+  <div class="wrap">
+    <h2 class="poster title"><span>Deux shops, une bande</span><span class="bb" data-bounce>!</span></h2>
+    <div class="shop-grid">
+      <article class="shop sticker">
+        <div class="pics">
+          <div class="ph a sticker"><img src="img/bourg-facade.webp" alt="Vitrine du shop du Bourg, enseigne lumineuse « Open »" width="860" height="570" loading="lazy"></div>
+          <div class="ph b sticker"><img src="img/bourg-dedans.webp" alt="Le comptoir du Bourg" width="700" height="394" loading="lazy"></div>
+        </div>
+        <p class="kick">Le premier, celui de la vieille ville</p>
+        <h3 class="poster">Le Bourg&nbsp;!</h3>
+        <p class="adr">Ruelle des Jongleurs 3, Fribourg</p>
+        <dl><dd>Lundi au vendredi, 7h à 17h</dd><dd>Samedi et dimanche, 8h à 17h</dd><dd style="opacity:.85">Cuisine jusqu'à 15h</dd></dl>
+        <ul><li>Grande table commune</li><li>Chiens bienvenus</li></ul>
+        <div class="cta"><a class="pill b-black" href="#">026 000 41 12</a><a class="pill b-cream" href="#">Itinéraire !</a></div>
+      </article>
+      <article class="shop sticker">
+        <div class="pics">
+          <div class="ph a sticker"><img src="img/gare-facade.webp" alt="Ardoise et fleurs devant le shop de la Gare" width="860" height="1290" loading="lazy"></div>
+          <div class="ph b sticker"><img src="img/gare-dedans.webp" alt="Salle de la Gare, sol en damier" width="700" height="467" loading="lazy"></div>
+        </div>
+        <p class="kick">Le pressé, à deux minutes des quais</p>
+        <h3 class="poster">La Gare&nbsp;!</h3>
+        <p class="adr">Place de la Halle 11, Fribourg</p>
+        <dl><dd>Lundi au vendredi, 6h45 à 16h</dd><dd>Samedi, 8h à 14h</dd><dd style="opacity:.85">Fermé le dimanche</dd></dl>
+        <ul><li>Tartines à emporter, prêtes en 3 minutes</li><li>Commande au comptoir</li></ul>
+        <div class="cta"><a class="pill b-black" href="#">026 000 41 13</a><a class="pill b-cream" href="#">Itinéraire !</a></div>
+      </article>
+    </div>
+    <div class="no-resa">
+      <p class="poster">Pas de résa ! Le dimanche, ça se mérite.</p>
+      <p>Tout se commande au comptoir, sur place ou à emporter. Paiement par carte ou en espèces.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="carte">
+  <div class="wrap">
+    <h2 class="poster title"><span>Tartines</span><span class="bb" data-bounce>!</span></h2>
+    <p class="note">Sur pain au levain du fournil d'en face. Toutes existent aussi en salade.</p>
+    <div class="filters" role="group" aria-label="Filtrer la carte">
+      <button aria-pressed="true" data-f="all"><span>!</span>Tout</button>
+      <button aria-pressed="false" data-f="veg"><span>!</span>Végé</button>
+      <button aria-pressed="false" data-f="gf"><span>!</span>Sans gluten</button>
+    </div>
+    <ul class="dishes" id="dishes"></ul>
+    <ul class="moments">
+      <li><div class="ph sticker"><img src="img/t-oeufs.webp" alt="Tartine aux œufs mollets et avocat" width="760" height="509" loading="lazy"></div><span class="poster">Du moment !</span></li>
+      <li><div class="ph sticker"><img src="img/t-tomates.webp" alt="Tartines tomates cerises et avocat" width="760" height="507" loading="lazy"></div><span class="poster">Du moment !</span></li>
+      <li><div class="ph sticker"><img src="img/t-epinards.webp" alt="Assiette œuf, épinards et tomates rôties" width="760" height="570" loading="lazy"></div><span class="poster">Du moment !</span></li>
+      <li><div class="ph sticker"><img src="img/t-six.webp" alt="Six petites tartines colorées" width="760" height="503" loading="lazy"></div><span class="poster">Du moment !</span></li>
+    </ul>
+    <div class="extra">
+      <div><h3 class="poster">Créations maison <span class="red">!</span></h3><ul class="dishes" id="creations"></ul></div>
+      <div><h3 class="poster">Douceurs <span class="red">!</span></h3><ul class="dishes" id="sweets"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="crew" id="bande">
+  <div class="wrap">
+    <h2 class="poster">La bande <span class="bb" data-bounce>!</span></h2>
+    <ul class="crew-pics">
+      <li style="transform:rotate(-3deg)"><div class="ph"><img src="img/bande-tablier.webp" alt="Une tasse tenue devant un tablier en jean" width="700" height="1050" loading="lazy"></div></li>
+      <li style="transform:rotate(2deg)"><div class="ph"><img src="img/bande-tasse.webp" alt="Un expresso qui coule" width="700" height="467" loading="lazy"></div></li>
+      <li style="transform:rotate(-1.5deg)"><div class="ph"><img src="img/bande-viennoiseries.webp" alt="Viennoiseries et cafés sur la table" width="700" height="875" loading="lazy"></div></li>
+      <li style="transform:rotate(3.5deg)"><div class="ph"><img src="img/bande-verse.webp" alt="Du lait versé dans un café glacé" width="700" height="971" loading="lazy"></div></li>
+    </ul>
+    <div class="crew-end">
+      <a class="poster stroke insta" href="#">@allez.hop !</a>
+      <div class="join sticker"><p class="poster">Rejoins la bande !</p><p>On cherche quelqu'un pour les matins du week-end. Passe au comptoir, demande Noa.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <address><span class="poster">Le Bourg !</span>Ruelle des Jongleurs 3, Fribourg<br>026 000 41 12</address>
+      <address><span class="poster">La Gare !</span>Place de la Halle 11, Fribourg<br>026 000 41 13</address>
+      <address><span class="poster">Ailleurs !</span>Instagram @allez.hop<br>Cartes cadeaux au comptoir</address>
+    </div>
+  </div>
+  <p class="poster bye wrap">Belle journée<span class="red">&nbsp;!</span></p>
+  <p class="concept wrap">Allez Hop ! est un projet conceptuel imaginé par ClickSansBug. Le café, les adresses et les numéros sont fictifs. Photos : Unsplash.</p>
+</footer>
+
+<nav class="thumb" id="thumb" aria-label="Accès rapide"><a href="#shops">Horaires !</a><a href="#carte">La carte !</a></nav>
+<div class="loader" aria-hidden="true"><span class="poster">!</span></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => document.querySelector('.loader')?.remove(), 1100);
+  // Le mot géant qui change
+  const words = ["Café", "Tartines", "Sourires"];
+  const w = document.getElementById('word'); let i = 0;
+  if (!reduce) setInterval(() => {
+    w.classList.add('out');
+    setTimeout(() => {
+      i = (i + 1) % words.length;
+      w.textContent = words[i];
+      w.classList.remove('out'); w.classList.add('in');
+      requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('in')));
+    }, 170);
+  }, 2000);
+
+  // Bandeaux
+  const items = ["Café de spécialité", "Tartines", "Bonne humeur", "Pain du matin"];
+  const html = items.map(x => `<span>${x} <i>!</i></span>`).join('');
+  document.querySelectorAll('.track').forEach(t => t.innerHTML = html.repeat(4));
+
+  // Ouvert ou fermé, à l'heure de Fribourg
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Zurich' }));
+  const d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+  const bourg = m >= (d === 0 || d === 6 ? 480 : 420) && m < 1020;
+  const gare = d !== 0 && m >= (d === 6 ? 480 : 405) && m < (d === 6 ? 840 : 960);
+  const st = document.getElementById('status');
+  if (!bourg && !gare) { st.className = 'status closed sticker'; st.innerHTML = '<div><b>Fermé</b><small>On se retrouve demain dès 6h45 !</small></div>'; }
+  else if (!(bourg && gare)) st.querySelector('small').textContent = (bourg ? 'Le Bourg' : 'La Gare') + ' · cuisine jusqu\'à 15h';
+  document.getElementById('today').textContent = bourg || gare ? 'Ouvert maintenant' : 'Fermé, à demain';
+
+  // La carte
+  const T = [
+    ["La Verte", "16.50", "Avocat écrasé, citron vert, graines torréfiées, pousses du marché.", {veg:1}, "Best-seller"],
+    ["L'Œuf qui coule", "15.00", "Deux œufs mollets, beurre noisette, ciboulette, piment doux.", {veg:1}],
+    ["La Fribourgeoise", "17.50", "Jambon à l'os, vacherin fondu, moutarde à l'ancienne.", {}, "D'ici"],
+    ["La Rouge", "14.50", "Tomates confites, ricotta fouettée, basilic, huile d'olive.", {veg:1, gf:1}],
+    ["La Nordique", "18.50", "Truite fumée du lac, crème à l'aneth, pickles d'oignon.", {gf:1}],
+    ["La Pas Sage", "16.00", "Champignons poêlés, comté affiné, thym, œuf au plat.", {veg:1}]
+  ];
+  const C = [["Granola maison", "9.50", "Yogourt de la ferme, miel de Gruyère, fruits de saison.", {veg:1, gf:1}], ["Bol du midi", "19.00", "Céréales, légumes rôtis, sauce tahini, œuf mollet.", {veg:1}]];
+  const S = [["Banana bread", "5.50", "Tranche épaisse, beurre salé.", {veg:1}], ["Cookie du jour", "4.00", "Toujours sorti du four ce matin.", {veg:1}]];
+  const tilts = [-3, 2, -1.5, 3.5, -2.5, 1, -4];
+  const fill = (id, list, off) => document.getElementById(id).innerHTML = list.map(([n, p, ds, f, tag], k) =>
+    `<li class="dish sticker" tabindex="0" data-veg="${f.veg ? 1 : 0}" data-gf="${f.gf ? 1 : 0}" style="transform:rotate(${tilts[(k + off) % 7]}deg)">
+      <div class="top"><h4 class="poster">${n}</h4><span class="poster price">${p}</span></div><p>${ds}</p>${tag ? `<span class="poster tag">${tag} !</span>` : ''}</li>`).join('');
+  fill('dishes', T, 0); fill('creations', C, 2); fill('sweets', S, 1);
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.dish').forEach(li => li.hidden = f !== 'all' && li.dataset[f] !== '1');
+  }));
+
+  // Le « ! » qui rebondit avec la vitesse de défilement, calculé seulement pendant le défilement
+  const bangs = [...document.querySelectorAll('[data-bounce]')];
+  const thumb = document.getElementById('thumb');
+  let last = scrollY, v = 0, raf = 0, t0 = performance.now();
+  const tick = () => {
+    v *= 0.86;
+    const y = Math.max(-14, Math.min(14, -v * 0.9)), r = Math.max(-6, Math.min(6, v * 0.4));
+    bangs.forEach(b => b.style.transform = `translateY(${y}px) rotate(${r}deg)`);
+    raf = Math.abs(v) > 0.05 ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('scroll', () => {
+    const now = performance.now(), dy = scrollY - last, dt = Math.max(16, now - t0);
+    last = scrollY; t0 = now;
+    thumb.classList.toggle('on', scrollY > innerHeight * 0.6);
+    if (reduce) return;
+    v = Math.max(-16, Math.min(16, v * 0.5 + dy / dt * 16 * 0.5));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

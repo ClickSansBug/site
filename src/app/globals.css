@@ -1,1 +1,62 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/utilities.css";
+@import "../styles/scenes/index.css";
+
+@custom-variant reduced (@media (prefers-reduced-motion: reduce));
+@custom-variant current-page (&[aria-current="page"]);
+@custom-variant js (:where(html.js) &);
+@custom-variant current-section (&[aria-current="true"]);
+
+@layer base {
+  /* Base of the design (accueil-telephone-v4.css): no global line-height,
+     page background, ink text, Schibsted. */
+  html {
+    line-height: normal;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  em {
+    font-style: italic;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-brand-deep);
+  }
+  img,
+  video,
+  svg {
+    max-width: none;
+  }
+  img {
+    display: inline;
+  }
+  svg {
+    display: inline;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* Keyboard focus where the design defines none (clarifications.md › Accessibilité). */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-green-deep);
+    outline-offset: var(--focus-ring-offset);
+  }
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-green);
+  }
+
+  /* Reduced motion: animations and transitions stop, every element keeps its
+     resting state (clarifications.md › Réponses aux questions de frontend-integrator, Q4). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

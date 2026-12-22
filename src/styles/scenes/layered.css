@@ -1,0 +1,170 @@
+/* « Comment ça marche » of the home page: steps and exploded view of a site in layers
+   (accueil-eclate-v8.css + accueil-eclate-v9.js on computer, finitions-tel-v5.css on phone). */
+@property --gap { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+.ve-sec { --layer-design: #e3eee5; --layer-address: #f1f0ec; --layer-photo: #9fc3a6; position: relative; height: 290vh; }
+.ve-colle { position: sticky; top: 72px; height: calc(100vh - 72px); display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: center; gap: 40px; padding: 0 var(--spacing-page); overflow: hidden; }
+
+/* Texte de gauche */
+.ve-h2 { margin: 0 0 40px; font-size: clamp(44px, 4vw, 60px); font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+.ve-h2 em { font-style: normal; font-weight: 700; color: var(--color-green-deep); }
+.ve-pas { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 22px; }
+.ve-pas li { position: relative; display: grid; grid-template-columns: 38px 1fr; column-gap: 10px; align-items: start; padding-left: 20px; }
+.ve-pas li::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 2px; width: 3px; background: var(--color-night); transition: background .35s; }
+.ve-pas .nb { grid-row: 1 / 3; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; transition: color .35s; }
+.ve-pas b { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.ve-pas span:not(.nb) { display: grid; grid-template-rows: 0fr; font-size: 18px; line-height: 1.45; transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1); }
+.ve-pas span > i { overflow: hidden; font-style: normal; }
+.ve-pas li.on::before { background: var(--color-green); }
+.ve-pas li.on .nb { color: var(--color-green-deep); }
+.ve-pas li.on span:not(.nb) { grid-template-rows: 1fr; }
+.ve-pas li.on span > i { padding-top: 6px; }
+.ve-lien { font-size: 19px; font-weight: 600; color: var(--color-ink); text-decoration: none; padding-bottom: 6px; border-bottom: 2px solid var(--color-green); white-space: nowrap; }
+.ve-lien span { display: inline-block; color: var(--color-green-deep); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.ve-lien:hover span { transform: translateX(6px); }
+
+/* La scène en perspective */
+.ve-scene { position: relative; height: 100%; perspective: 2400px; perspective-origin: 40% 40%; }
+.ve-pile { --gap: 96px; --rx: 56deg; --rz: -36deg; --s: .8; position: absolute; left: 40%; top: 60%; width: 500px; height: 322px; margin: -161px 0 0 -250px;
+  transform-style: preserve-3d; transform: scale(var(--s)) rotateX(var(--rx)) rotateZ(var(--rz)); }
+.ve-c { position: absolute; inset: 0; transform: translateZ(calc(var(--i) * var(--gap))); transition: box-shadow .35s; border-radius: 6px; border: 1.5px solid rgb(from var(--color-night) r g b / calc(.55 * var(--montre, 1))); background: rgb(from var(--color-white) r g b / calc(.38 * var(--montre, 1))); }
+.ve-c .ancre { position: absolute; right: 0; top: 0; width: 1px; height: 1px; }
+.ve-c > * { position: absolute; }
+
+/* 0. La mise en ligne : le socle */
+.ve-c0 { background: var(--color-white); border-color: var(--color-night); box-shadow: 0 40px 60px -30px rgb(from var(--color-night) r g b / .35); }
+.ve-bar { left: 0; right: 0; top: 0; height: 30px; border-bottom: 1.5px solid rgb(from var(--color-night) r g b / .14); display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12.5px; font-weight: 600; }
+.ve-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(from var(--color-night) r g b / .25); }
+.ve-bar span { margin-left: 8px; display: flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; background: var(--layer-address); }
+.ve-bar span::before { content: ""; width: 7px; height: 8px; border: 1.5px solid var(--color-green-deep); border-radius: 2px; }
+.ve-enligne { right: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 4px; background: var(--color-night); color: var(--color-cream); font-size: 13px; font-weight: 600; opacity: var(--fin, 0); }
+.ve-enligne i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+
+/* 1. Le code */
+.ve-code { left: 26px; top: 50px; display: grid; gap: 9px; opacity: var(--montre, 1); }
+.ve-code i { display: block; height: 5px; background: var(--color-green-deep); opacity: .75; }
+
+/* 2. La mise en page : la grille en pointillés */
+.ve-zone { border: 1.5px dashed rgb(from var(--color-night) r g b / .45); opacity: var(--montre, 1); }
+
+/* 3. Le design : couleurs et formes */
+.ve-fond { left: 0; right: 0; top: 30px; height: 210px; background: var(--layer-design); }
+.ve-btn { left: 28px; top: 190px; width: 120px; height: 28px; background: var(--color-green); border-radius: 3px; }
+.ve-trait { left: 28px; top: 58px; width: 34px; height: 4px; background: var(--color-green); }
+.ve-nuancier { right: 18px; bottom: 16px; display: flex; gap: 4px; opacity: var(--montre, 1); }
+.ve-nuancier i { width: 16px; height: 16px; }
+
+/* 4. Vos textes et vos photos */
+.ve-titre { left: 28px; height: 15px; background: var(--color-night); }
+.ve-ligne { left: 28px; height: 6px; background: rgb(from var(--color-night) r g b / .35); }
+.ve-photo { left: 284px; top: 52px; width: 190px; height: 168px; background: var(--color-green); overflow: hidden; }
+.ve-photo svg { width: 100%; height: 100%; display: block; }
+.ve-c4 { border-color: rgb(from var(--color-green-deep) r g b / var(--montre, 1)); border-width: 2px; }
+
+/* Étiquettes : sans cadre, grandes, reliées au coin droit de leur couche par un trait court */
+.ve-rappels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ve-rappels line { stroke: var(--color-night); stroke-width: 2; }
+.ve-rappels circle { fill: var(--color-night); }
+.ve-etq { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 25px; font-weight: 700; letter-spacing: -.02em; color: var(--color-night); opacity: var(--etq, 1); }
+.ve-etq small { font-size: 15px; font-weight: 700; padding: 5px 9px; border-radius: 4px; background: var(--color-night); color: var(--color-cream); letter-spacing: 0; }
+.ve-etq.vous small { background: var(--color-green); color: var(--color-night); }
+.ve-etq.vous { color: var(--color-green-deep); }
+
+/* Version 20 : chaque étape allume ses couches et ses étiquettes (au survol, et une fois à l'arrivée) */
+.ve-pas li[data-lien] { cursor: default; }
+.ve-pas li::before { transition: width .25s, background .25s; }
+.ve-pas li.allume::before { width: 7px; }
+.ve-etq { transition: background .25s, color .25s, box-shadow .25s; border-radius: 4px; }
+.ve-etq small { transition: background .25s, color .25s; }
+.ve-etq.allume { background: var(--color-night); color: var(--color-cream); box-shadow: 0 0 0 8px var(--color-night); }
+.ve-etq.allume small { background: var(--color-cream); color: var(--color-night); }
+.ve-etq.vous.allume { background: var(--color-green); color: var(--color-night); box-shadow: 0 0 0 8px var(--color-green); }
+.ve-etq.vous.allume small { background: var(--color-night); color: var(--color-cream); }
+.ve-c { transition: box-shadow .25s; }
+.ve-c.allume { box-shadow: 0 0 0 2.5px var(--color-night); }
+.ve-c4.allume { box-shadow: 0 0 0 3.5px var(--color-green); }
+.ve-c0.allume .ve-enligne { opacity: 1; }
+.ve-enligne { transition: opacity .25s; }
+
+@media (min-width: 1024px) {
+/* Version 19 : section de hauteur normale, rien ne reste collé */
+.fixe { height: auto; }
+.fixe .ve-colle { position: relative; top: 0; height: clamp(620px, 78vh, 760px); }
+/* Les trois étapes toujours ouvertes ; la couleur du trait dit à qui c'est : vert pour vous, noir pour nous */
+.fixe .ve-pas span:not(.nb) { grid-template-rows: 1fr; }
+.fixe .ve-pas span > i { padding-top: 6px; }
+.fixe .ve-pas li::before { background: var(--color-night); }
+.fixe .ve-pas li.vous::before { background: var(--color-green); width: 4px; }
+.fixe .ve-pas li.vous .nb, .fixe .ve-pas li.vous b { color: var(--color-green-deep); }
+
+  .ve-sec.fixe { padding-bottom: 96px; }
+}
+@media (max-width: 1023px) {
+.ve-sec { height: auto; }
+.ve-sec .ve-colle { position: static; height: auto; display: block; padding: 48px 18px 44px; overflow: visible; }
+.ve-sec .ve-h2 { margin: 0 0 26px; font-size: 30px; }
+.ve-sec .ve-pas { gap: 18px; margin-bottom: 8px; }
+.ve-sec .ve-pas li { grid-template-columns: 28px 1fr; padding-left: 16px; }
+.ve-sec .ve-pas li::before { background: var(--color-night); }
+.ve-sec .ve-pas li.vous::before { background: var(--color-green); }
+.ve-sec .ve-pas .nb, .ve-sec .ve-pas b { font-size: 20px; }
+.ve-sec .ve-pas .nb { color: var(--color-green-deep); }
+.ve-sec .ve-pas span:not(.nb) { grid-template-rows: 1fr; font-size: 16px; }
+.ve-sec .ve-pas span > i { padding-top: 4px; }
+.ve-sec .ve-scene { height: 300px; margin: 34px -18px 0; perspective: 1600px; pointer-events: none; }
+.ve-sec .ve-pile { --gap: 40px; --s: .56; left: 50%; top: 58%; }
+.ve-sec .ve-colle { padding-bottom: 8px; }
+.ve-sec .ve-etq, .ve-sec .ve-rappels { display: none; }
+.ve-sec .ve-lien { display: inline-block; margin-top: 6px; font-size: 18px; }
+
+
+.ve-sec .ve-pile { --gap: 0px; transition: --gap 1.4s cubic-bezier(.2, .8, .2, 1) .2s; }
+.ve-sec.vu .ve-pile { --gap: 40px; }
+.ve-sec .ve-pas li::before { transition: background .4s; }
+.ve-sec .ve-pas li::before, .ve-sec .ve-pas li.vous::before { background: rgb(from var(--color-night) r g b / .15); }
+.ve-sec .ve-pas .nb { color: rgb(from var(--color-night) r g b / .3); transition: color .4s; }
+.ve-sec.vu .ve-pas li::before { background: var(--color-night); }
+.ve-sec.vu .ve-pas li.vous::before { background: var(--color-green); }
+.ve-sec.vu .ve-pas .nb { color: var(--color-green-deep); }
+.ve-sec.vu .ve-pas li:nth-child(1)::before, .ve-sec.vu .ve-pas li:nth-child(1) .nb { transition-delay: .2s; }
+.ve-sec.vu .ve-pas li:nth-child(2)::before, .ve-sec.vu .ve-pas li:nth-child(2) .nb { transition-delay: .6s; }
+.ve-sec.vu .ve-pas li:nth-child(3)::before, .ve-sec.vu .ve-pas li:nth-child(3) .nb { transition-delay: 1s; }
+}
+@media (prefers-reduced-motion: reduce) { .ve-sec .ve-pile, .ve-sec .ve-pas li::before, .ve-sec .ve-pas .nb { transition: none; } }
+
+/* Geometry of the layers (inline styles of the design, moved here). */
+.ve-c { transform: translateZ(calc(var(--i) * var(--gap))); }
+.ve-c0 { --i: 0; } .ve-c1 { --i: 1; } .ve-c2 { --i: 2; } .ve-c3 { --i: 3; } .ve-c4 { --i: 4; }
+.ve-code i:nth-child(1) { width: 120px; margin-left: 0; }
+.ve-code i:nth-child(2) { width: 180px; margin-left: 18px; }
+.ve-code i:nth-child(3) { width: 150px; margin-left: 36px; }
+.ve-code i:nth-child(4) { width: 90px; margin-left: 36px; }
+.ve-code i:nth-child(5) { width: 200px; margin-left: 18px; }
+.ve-code i:nth-child(6) { width: 60px; margin-left: 0; }
+.ve-code i:nth-child(7) { width: 140px; margin-left: 0; }
+.ve-code i:nth-child(8) { width: 170px; margin-left: 18px; }
+.ve-code i:nth-child(9) { width: 110px; margin-left: 36px; }
+.ve-code i:nth-child(10) { width: 70px; margin-left: 18px; }
+.ve-zone-1 { left: 28px; top: 52px; width: 230px; height: 58px; }
+.ve-zone-2 { left: 28px; top: 120px; width: 230px; height: 48px; }
+.ve-zone-3 { left: 28px; top: 186px; width: 124px; height: 34px; }
+.ve-zone-4 { left: 280px; top: 48px; width: 198px; height: 176px; }
+.ve-zone-5 { left: 28px; top: 248px; width: 450px; height: 50px; }
+.ve-nuancier i:nth-child(1) { background: var(--color-night); }
+.ve-nuancier i:nth-child(2) { background: var(--color-green-deep); }
+.ve-nuancier i:nth-child(3) { background: var(--color-green); }
+.ve-nuancier i:nth-child(4) { background: var(--layer-design); }
+.ve-titre-1 { top: 72px; width: 210px; }
+.ve-titre-2 { top: 94px; width: 150px; }
+.ve-ligne-1 { top: 130px; width: 220px; }
+.ve-ligne-2 { top: 144px; width: 196px; }
+.ve-ligne-3 { top: 158px; width: 172px; }
+.ve-ligne-4 { top: 262px; width: 300px; }
+.ve-ligne-5 { top: 276px; width: 240px; }
+.ve-photo .ve-sky { fill: var(--layer-photo); }
+.ve-photo .ve-sun { fill: var(--color-cream); }
+.ve-photo .ve-hill { fill: var(--color-green-deep); }
+.ve-photo .ve-shade { fill: var(--color-night); opacity: 0.55; }
+.ve-corner { position: absolute; width: 1px; height: 1px; }
+.ve-corner-tl { left: 0; top: 0; } .ve-corner-tr { right: 0; top: 0; }
+.ve-corner-bl { left: 0; bottom: 0; } .ve-corner-br { right: 0; bottom: 0; }

@@ -1,0 +1,65 @@
+/* « Comment ça marche » on computer: the line that moves sideways while the page
+   scrolls down (pages-ordi.css, processus-v2.css, processus-v3.css, pages-ordi.js). */
+.pr-piste { position: relative; margin: 0 24px 24px; }
+.pr-colle { position: sticky; top: 84px; height: calc(100vh - 108px); min-height: 560px; overflow: hidden; border-radius: 26px; background: var(--color-night); color: var(--color-cream); }
+.pr-rail { position: absolute; left: 0; top: 50%; height: 520px; margin-top: -310px; will-change: transform; }
+.pr-rail svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.pr-rail .base path { fill: none; stroke: rgb(from var(--color-cream) r g b / 0.18); stroke-width: 2.5; }
+.pr-rail .plein path { fill: none; stroke: var(--color-green); stroke-width: 3.5; }
+.pr-tete { position: absolute; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--color-green); box-shadow: 0 0 0 7px rgb(from var(--color-green) r g b / 0.22); }
+.pr-st { position: absolute; top: 0; width: 360px; }
+.pr-st .pt { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--color-night); box-shadow: inset 0 0 0 2.5px rgb(from var(--color-cream) r g b / 0.4); transition: background-color 0.4s, box-shadow 0.4s; }
+.pr-st.vu .pt { background: var(--color-green); box-shadow: inset 0 0 0 2.5px var(--color-green); }
+.pr-st .nb { position: absolute; left: -6px; bottom: 30px; font-size: 120px; font-weight: 600; letter-spacing: -0.06em; line-height: 0.8; color: rgb(from var(--color-cream) r g b / 0.14); transition: color 0.5s; }
+.pr-st.vu .nb { color: var(--color-green); }
+.pr-st .tx { position: absolute; left: 0; top: 40px; width: 340px; }
+.pr-st h2 { font-size: 27px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+.pr-st p { margin-top: 12px; font-size: 16.5px; line-height: 1.5; }
+.pr-op { position: absolute; width: 380px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.pr-op small { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--color-green); }
+.pr-fen { display: flex; align-items: center; margin-top: 18px; width: 340px; border-radius: 10px; overflow: hidden; background: var(--color-cream); color: var(--color-night); box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.9); transform: translateY(16px) scale(0.96); opacity: 0; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s; }
+.pr-st.vu .pr-fen { transform: none; opacity: 1; }
+.pr-fen-bar { flex: 1; display: flex; align-items: center; gap: 6px; padding: 9px 11px; font-size: 13px; }
+.pr-fen-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(from var(--color-night) r g b / 0.18); }
+.pr-fen-bar span { flex: 1; margin-left: 4px; padding: 3px 9px; border-radius: 5px; background: rgb(from var(--color-night) r g b / 0.06); }
+.pr-fen-bar b { color: var(--color-green-deep); font-weight: 600; }
+.pr-fen-c { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 4px; font-size: 14.5px; font-weight: 600; }
+.pr-fen-c i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-green); animation: pr-pulse 1.6s ease-in-out infinite; }
+@keyframes pr-pulse { 50% { box-shadow: 0 0 0 7px rgb(from var(--color-green) r g b / 0.25); } }
+.pr-avance { position: absolute; left: clamp(30px, 3vw, 48px); right: clamp(30px, 3vw, 48px); bottom: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
+.pr-avance .barre { flex: 1; height: 2px; margin: 0 20px; background: rgb(from var(--color-cream) r g b / 0.16); }
+.pr-avance .barre i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--color-green); }
+.pr-avance .pr-suite { transition: opacity 0.3s; }
+.pr-avance .pr-fin-lien { display: none; padding: 9px 14px; border-radius: 4px; background: var(--color-green); color: var(--color-night); font-weight: 600; text-decoration: none; transition: background-color 0.3s; }
+.pr-avance .pr-fin-lien span { display: inline-block; margin-left: 6px; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.pr-avance .pr-fin-lien:hover { background: var(--color-cream); }
+.pr-avance .pr-fin-lien:hover span { transform: translateX(4px); }
+.pr-colle.au-bout .pr-suite { display: none; }
+.pr-colle.au-bout .pr-fin-lien { display: inline-block; }
+
+/* « Comment ça marche » on phone: the same line, in the black panel, from top to bottom
+   (finitions-tel-v3.css, inline script of tel/comment-ca-marche/index.html). */
+.prt { margin: 26px -8px 0; padding: 30px 22px 28px; border-radius: 22px; background: var(--color-night); color: var(--color-cream); }
+.prt-l { position: relative; margin: 0; padding: 0 0 0 30px; list-style: none; }
+.prt-l::before, .prt-l::after { content: ""; position: absolute; left: 7px; top: 10px; width: 2px; bottom: 10px; background: rgb(from var(--color-cream) r g b / 0.18); }
+.prt-l::after { background: var(--color-green); bottom: auto; height: var(--p, 0px); transition: height 0.15s linear; }
+.prt-st { position: relative; padding-bottom: 30px; }
+.prt-st:last-child { padding-bottom: 4px; }
+.prt-st .pt { position: absolute; z-index: 1; left: -30px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-night); box-shadow: inset 0 0 0 2px rgb(from var(--color-cream) r g b / 0.4); transition: background-color 0.4s, box-shadow 0.4s; }
+.prt-st.vu .pt { background: var(--color-green); box-shadow: inset 0 0 0 2px var(--color-green); }
+.prt-nb-m { display: block; height: 62px; overflow: hidden; }
+.prt-nb { display: block; font-size: 72px; font-weight: 600; letter-spacing: -0.06em; line-height: 0.86; color: var(--color-green); transform: translateY(105%); transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.prt-st.vu .prt-nb { transform: none; }
+.prt-st h2 { margin-top: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.prt-st p { margin-top: 8px; font-size: 16px; line-height: 1.5; }
+.prt-op { margin-top: 12px !important; padding-left: 14px; border-left: 2px solid var(--color-green); font-weight: 600; }
+.prt-op small { display: block; margin-bottom: 2px; font-size: 13.5px; font-weight: 600; color: var(--color-green); }
+.prt-fen { margin-top: 16px; border-radius: 10px; overflow: hidden; background: var(--color-cream); color: var(--color-night); box-shadow: 0 24px 40px -26px rgb(0 0 0 / 0.9); opacity: 0; transform: translateY(14px) scale(0.96); transition: opacity 0.6s ease 0.3s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+.prt-st.vu .prt-fen { opacity: 1; transform: none; }
+.prt-fen-bar { display: flex; align-items: center; gap: 6px; padding: 9px 11px; border-bottom: 1px solid rgb(from var(--color-night) r g b / 0.1); font-size: 13px; }
+.prt-fen-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(from var(--color-night) r g b / 0.18); }
+.prt-fen-bar span { flex: 1; margin-left: 4px; padding: 3px 9px; border-radius: 5px; background: rgb(from var(--color-night) r g b / 0.06); }
+.prt-fen-bar b { color: var(--color-green-deep); font-weight: 600; }
+.prt-fen-c { display: flex; align-items: center; gap: 10px; padding: 16px 14px 18px; font-size: 16px; font-weight: 600; }
+.prt-fen-c i { width: 10px; height: 10px; border-radius: 50%; background: var(--color-green); animation: prt-pulse 1.6s ease-in-out infinite; }
+@keyframes prt-pulse { 50% { box-shadow: 0 0 0 6px rgb(from var(--color-green) r g b / 0.25); } }

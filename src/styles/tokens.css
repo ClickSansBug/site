@@ -1,0 +1,460 @@
+/* Design tokens of Clicksansbug, read from the computed styles of design.zip
+   (extract-styles.mjs, all pages, all widths). Tailwind defaults are disabled:
+   only the values of the design exist. */
+@theme static {
+  --aspect-*: initial;
+  --aspect-showcase: 100 / 62;
+  --aspect-desktop-screen: 1440 / 900;
+  --aspect-phone-screen: 390 / 844;
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --blur-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --font-weight-*: initial;
+  --container-*: initial;
+
+  /* ----- Colours ----- */
+  --color-ink: #14140f; /* text on light background */
+  --color-paper: #f7f6f3; /* page background */
+  --color-card: #fffefb; /* raised light surfaces */
+  --color-night: #141c17; /* dark panels, dark buttons */
+  --color-cream: #f4f3ee; /* text on dark panels */
+  --color-green: #5f9c6a; /* Clicksansbug green */
+  --color-green-deep: #3f7a4b; /* green text on light background */
+  --color-brand: #2a9d67; /* "SANS" of the logo, phone accents */
+  --color-brand-deep: #1e7c50;
+  --color-white: #ffffff;
+  --color-offer-toggle: #e9e9ec; /* chevron of a closed price row (inverted #161613) */
+  --color-chevron: #161613;
+  --color-device: #151614; /* phone frames */
+  --color-dot-red: #ff5f57;
+  --color-dot-yellow: #febc2e;
+  --color-dot-green: #28c840;
+  /* Colours of the four example sites (swatches) */
+  --color-terral-1: #5b5a2f;
+  --color-terral-2: #c9b48a;
+  --color-terral-3: #f1eee4;
+  --color-aubier-1: #eeede8;
+  --color-aubier-2: #151513;
+  --color-aubier-3: #6c7f63;
+  --color-allez-hop-1: #f5a800;
+  --color-allez-hop-2: #d0141c;
+  --color-allez-hop-3: #0e0e0e;
+  --color-insouciance-1: #7a2635;
+  --color-insouciance-2: #cfd9b4;
+  --color-insouciance-3: #f5eddc;
+  --color-window-bar: #e9e7df;
+  --color-window-dot: #c4c1b6;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* ----- Font families ----- */
+  --font-sans: var(--font-schibsted), Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+  --font-demo-cormorant: var(--font-cormorant-garamond), serif;
+  --font-demo-instrument: var(--font-instrument-sans), sans-serif;
+  --font-demo-anton: var(--font-hero-anton), Impact, sans-serif;
+  --font-demo-bricolage: var(--font-bricolage-grotesque), sans-serif;
+
+  /* ----- Font weights ----- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  /* ----- Breakpoints (conditions of the export) -----
+     (min-width: 1024px) → desk:   ·   (max-width: 1023px) → max-desk:
+     (max-width: 640px)  → max-narrow: */
+  --breakpoint-narrow: 641px;
+  --breakpoint-desk: 1024px;
+
+  /* ----- Focus ring (clarifications.md › Accessibilité) ----- */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* ----- Easings and durations ----- */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --ease-in-out-sharp: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-standard: ease;
+
+  /* ----- Layout ----- */
+  --spacing-page: clamp(40px, 4vw, 64px); /* side padding on computer (--o-pad) */
+  --spacing-line: 1.5px; /* hairlines and 1.5 px strokes */
+  --spacing-burger: 2.75px; /* menu icon bars move to a cross */
+  --spacing-hero-gap: clamp(40px, 4vw, 72px); /* columns of the home hero */
+  --spacing-hero-shift: 22px; /* text block lowered to align with the screen */
+  --spacing-offer-label: 58%; /* price and name of an offer row on computer */
+  --spacing-offer-overhang: 18px; /* green fill of an open row, beyond the text */
+  --spacing-showcase-sticky: 96px; /* the showcase stays under the header */
+  --spacing-duo-phone: 78%; /* the two busts on phone */
+  --spacing-pricing-aside: clamp(380px, 31vw, 450px); /* ticket column */
+  --spacing-formula-price: 3.3em; /* minimum width of a formula price */
+  --spacing-sub-price: 2.6em; /* minimum width of a subscription price */
+  --spacing-sub-price-phone: 92px;
+  --spacing-project-gap: clamp(56px, 6vw, 110px);
+  --spacing-project-phone-room: clamp(70px, 7vw, 110px);
+  --spacing-project-phone: clamp(170px, 15vw, 220px);
+  --spacing-dot-shift: 1px;
+  --spacing-contact-gap: clamp(48px, 5vw, 88px);
+  --spacing-legal-gap: clamp(48px, 6vw, 112px);
+  --spacing-legal-summary: 220px;
+  --spacing-summary-sticky: 104px;
+  --spacing-legal-scroll: 104px;
+  --spacing-legal-scroll-phone: 80px;
+  --spacing-nf-height: calc(100vh - 72px - 24px);
+  --outline-width-desk: 2px;
+  --outline-width-phone: 1.5px;
+  --spacing-nf-number-shift: -58%;
+  --spacing-nf-number-right: -0.04em;
+  --spacing-input-focus: 2.5px;
+  --fill-hint: 0.012; /* hovered question: a sliver of green */
+  --spacing-fill-formula: 20px; /* green fill beyond a selected row */
+  --spacing-fill-option: 12px;
+  --spacing-check-top: 17px; /* tick of an included item */
+
+  /* ----- Radii ----- */
+  --radius-button: 4px;
+  --radius-panel: 26px;
+  --radius-menu: 22px;
+  --radius-window: 10px;
+  --radius-checkbox: 3px;
+  --radius-device: 34px;
+  --radius-device-screen: 27px;
+  --radius-swatch: 3px;
+  --radius-thumb: 6px;
+  --radius-showcase-phone: 26px;
+  --radius-showcase-screen: 21px;
+
+  /* ----- Opening panels ----- */
+  --panel-inset: 14px;
+
+  /* ----- Shadows ----- */
+  --shadow-header-stuck: 0 10px 24px -20px rgb(0 0 0 / 0.5);
+  --shadow-offer-toggle: inset 0 0 0 1.5px rgb(235 235 240 / 0.25); /* inverted ring of a closed row (filter: invert(1) in the design) */
+  --shadow-row-toggle: inset 0 0 0 1.5px rgb(20 20 15 / 0.3);
+  --shadow-formula-ring: inset 0 0 0 1.5px rgb(20 20 15 / 0.4);
+  --shadow-check-ring: inset 0 0 0 1.5px rgb(20 20 15 / 0.5);
+  --shadow-counter-ring: inset 0 0 0 1.5px currentColor;
+  --shadow-project-window: 0 1px 0 rgb(20 28 23 / 0.12), 0 24px 50px -18px rgb(20 28 23 / 0.35);
+  --shadow-project-phone: 0 30px 60px -20px rgb(20 28 23 / 0.55);
+  --shadow-phone-frame: 0 24px 40px -26px rgb(0 0 0 / 0.55);
+  --shadow-swatch: inset 0 0 0 1px rgb(20 20 15 / 0.14);
+  --shadow-showcase-window: 0 0 0 1px rgb(20 20 15 / 0.12), 0 30px 60px -32px rgb(0 0 0 / 0.45);
+  --shadow-showcase-phone: inset 0 0 0 1px #3a3c38, 0 26px 40px -20px rgb(0 0 0 / 0.55);
+  --shadow-thumb-window: 0 0 0 1px rgb(20 20 15 / 0.14), 0 14px 24px -18px rgb(0 0 0 / 0.45);
+
+  /* ----- Blur ----- */
+  --blur-header: 10px;
+
+  /* ----- Typography: one token per size / line-height / letter-spacing combination ----- */
+  --text-fs-logo: 13px;
+  --text-fs-logo--letter-spacing: 0.14em;
+  --text-fs-nav: 15.5px;
+  --text-fs-header-cta: 15px;
+  --text-fs-header-phone: 14.5px;
+  --text-fs-menu-link: 30px;
+  --text-fs-menu-link--line-height: 1.1;
+  --text-fs-menu-link--letter-spacing: -0.035em;
+  --text-fs-menu-arrow: 20px;
+  --text-fs-menu-foot: 15px;
+  --text-fs-menu-foot--line-height: 1.7;
+  --text-fs-footer-logo: 15px;
+  --text-fs-footer-logo--letter-spacing: 0.02em;
+  --text-fs-footer-nav: 16px;
+  --text-fs-footer-small: 14px;
+  --text-fs-footer-small--line-height: 1.6;
+  --text-fs-closing-title: clamp(56px, 5.6vw, 88px);
+  --text-fs-closing-title--line-height: 1.04;
+  --text-fs-closing-title-phone: 42px;
+  --text-fs-closing-title-phone--line-height: 1.02;
+  --text-fs-closing-col-title: 21px;
+  --text-fs-closing-col-title--letter-spacing: -0.01em;
+  --text-fs-closing-text: 18px;
+  --text-fs-closing-text--line-height: 1.5;
+  --text-fs-closing-text-phone: 16.5px;
+  --text-fs-closing-text-phone--line-height: 1.5;
+  --text-fs-closing-button: 20px;
+  --text-fs-closing-button-phone: 19px;
+  --text-fs-closing-link: 19px;
+  --text-fs-closing-mail-phone: 16px;
+
+  --text-fs-hero-title: clamp(60px, 6vw, 96px);
+  --text-fs-hero-title--line-height: 1.04;
+  --text-fs-hero-title--letter-spacing: -0.045em;
+  --text-fs-hero-title-phone: 32px;
+  --text-fs-hero-title-phone--line-height: 1.08;
+  --text-fs-hero-title-phone--letter-spacing: -0.035em;
+  --text-fs-hero-promise: 36px;
+  --text-fs-hero-promise--line-height: 1.15;
+  --text-fs-hero-promise--letter-spacing: -0.025em;
+  --text-fs-hero-sub: 23px;
+  --text-fs-hero-sub--line-height: 1.45;
+  --text-fs-hero-sub-phone: 16px;
+  --text-fs-hero-sub-phone--line-height: 1.5;
+  --text-fs-hero-cta: 24px;
+  --text-fs-hero-cta--letter-spacing: -0.01em;
+  --text-fs-hero-cta-phone: 19px;
+  --text-fs-hero-cta-phone--letter-spacing: -0.01em;
+
+  --text-fs-section-title: clamp(44px, 4vw, 60px);
+  --text-fs-section-title--line-height: 1.02;
+  --text-fs-offers-title-phone: 26px;
+  --text-fs-offers-title-phone--line-height: 1.15;
+  --text-fs-offer-price: min(76px, 18vw);
+  --text-fs-offer-price--line-height: 0.92;
+  --text-fs-offer-price--letter-spacing: -0.06em;
+  --text-fs-offer-from: 16px;
+  --text-fs-offer-name: 19px;
+  --text-fs-offer-name--line-height: 1.25;
+  --text-fs-offer-name-phone: 17px;
+  --text-fs-offer-name-phone--line-height: 1.25;
+  --text-fs-offer-scope: 13px;
+  --text-fs-offer-scope--line-height: 1.25;
+  --text-fs-offer-text: 17px;
+  --text-fs-offer-text--line-height: 1.45;
+  --text-fs-offer-text-phone: 15px;
+  --text-fs-offer-text-phone--line-height: 1.45;
+  --text-fs-offer-text-open: 16px;
+  --text-fs-offer-text-open--line-height: 1.45;
+  --text-fs-offer-detail: 16px;
+  --text-fs-guarantee: 18px;
+  --text-fs-guarantee--line-height: 1.5;
+  --text-fs-guarantee-phone: 14.5px;
+  --text-fs-guarantee-phone--line-height: 1.5;
+  --text-fs-offers-button: 20px;
+  --text-fs-offers-link-phone: 15px;
+
+  --text-fs-eyebrow: 13.5px;
+  --text-fs-eyebrow--letter-spacing: 0.02em;
+  --text-fs-examples-title: clamp(30px, 3.6vw, 44px);
+  --text-fs-examples-title--line-height: 1.08;
+  --text-fs-project-name: 24px;
+  --text-fs-project-name--line-height: 1.15;
+  --text-fs-project-name--letter-spacing: -0.02em;
+  --text-fs-project-tag: 13.5px;
+  --text-fs-project-tag--line-height: 1.2;
+  --text-fs-project-what: 14.5px;
+  --text-fs-project-idea: 15px;
+  --text-fs-project-idea--line-height: 1.5;
+  --text-fs-link: 15.5px;
+
+  --text-fs-title-phone: 30px;
+  --text-fs-title-phone--line-height: 1.08;
+  --text-fs-person: 18px;
+  --text-fs-person--letter-spacing: -0.01em;
+  --text-fs-person-phone: 16px;
+  --text-fs-person-phone--letter-spacing: -0.01em;
+  --text-fs-after-title: 30px;
+  --text-fs-after-title--line-height: 1.15;
+  --text-fs-after-title--letter-spacing: -0.02em;
+  --text-fs-after-title-phone: 24px;
+  --text-fs-after-title-phone--line-height: 1.15;
+  --text-fs-after-title-phone--letter-spacing: -0.02em;
+  --text-fs-body: 18px;
+  --text-fs-body--line-height: 1.5;
+  --text-fs-body-phone: 16.5px;
+  --text-fs-body-phone--line-height: 1.5;
+  --text-fs-arrow-link: 19px;
+  --text-fs-arrow-link-phone: 18px;
+
+  --text-fs-page-title: clamp(58px, 5.6vw, 92px);
+  --text-fs-page-title--line-height: 0.96;
+  --text-fs-page-title--letter-spacing: -0.05em;
+  --text-fs-page-subtitle: clamp(34px, 3vw, 44px);
+  --text-fs-page-subtitle--line-height: 1.02;
+  --text-fs-page-subtitle--letter-spacing: -0.035em;
+  --text-fs-page-intro: 19px;
+  --text-fs-page-intro--line-height: 1.5;
+  --text-fs-formula-price: clamp(64px, 5.4vw, 88px);
+  --text-fs-formula-price--line-height: 0.9;
+  --text-fs-formula-price--letter-spacing: -0.055em;
+  --text-fs-formula-name: 22px;
+  --text-fs-formula-name--line-height: 1.2;
+  --text-fs-formula-name--letter-spacing: -0.02em;
+  --text-fs-included: 16px;
+  --text-fs-included--line-height: 1.35;
+  --text-fs-note-strong: 17px;
+  --text-fs-note-strong--line-height: 1.5;
+  --text-fs-option: 17px;
+  --text-fs-small-price: 13.5px;
+  --text-fs-option-text: 17px;
+  --text-fs-option-text--line-height: 1.55;
+  --text-fs-sub-price: 46px;
+  --text-fs-sub-price--line-height: 0.9;
+  --text-fs-sub-price--letter-spacing: -0.05em;
+  --text-fs-sub-none: 22px;
+  --text-fs-sub-none--line-height: 1.1;
+  --text-fs-sub-none--letter-spacing: -0.02em;
+  --text-fs-sub-name: 18.5px;
+  --text-fs-sub-name--line-height: 1.25;
+  --text-fs-sub-text: 15.5px;
+  --text-fs-sub-more: 15px;
+  --text-fs-sub-more--line-height: 1.5;
+  --text-fs-year-offer: 16px;
+  --text-fs-year-offer--line-height: 1.55;
+  --text-fs-rule: 16px;
+  --text-fs-rule--line-height: 1.5;
+  --text-fs-rule-title: 20px;
+  --text-fs-rule-title--letter-spacing: -0.015em;
+  --text-fs-counter: 16px;
+  --text-fs-counter--line-height: 1;
+  --text-fs-phone-title: 44px;
+  --text-fs-phone-title--line-height: 1;
+  --text-fs-phone-subtitle: 30px;
+  --text-fs-phone-subtitle--line-height: 1.06;
+  --text-fs-phone-intro: 17px;
+  --text-fs-phone-intro--line-height: 1.5;
+  --text-fs-included-phone: 15.5px;
+  --text-fs-included-phone--line-height: 1.35;
+  --text-fs-rule-phone: 16.5px;
+  --text-fs-rule-phone--line-height: 1.5;
+  --text-fs-rule-title-phone: 19px;
+  --text-fs-rule-title-phone--letter-spacing: -0.01em;
+  --text-fs-sub-name-phone: 17px;
+  --text-fs-sub-name-phone--line-height: 1.25;
+  --text-fs-sub-text-phone: 14.5px;
+  --text-fs-sub-small-phone: 13.5px;
+  --text-fs-sub-small-phone--line-height: 1.2;
+  --text-fs-year-offer-phone: 15px;
+  --text-fs-year-offer-phone--line-height: 1.55;
+  --text-fs-question-small: 16px;
+  --text-fs-question-small--line-height: 1.25;
+  --text-fs-question-small--letter-spacing: -0.015em;
+  --text-fs-answer: 16px;
+  --text-fs-answer--line-height: 1.5;
+  --text-fs-option-phone: 16.5px;
+
+  --text-fs-formula-from: 0.26em;
+  --text-fs-legal-title: clamp(56px, 5.6vw, 88px);
+  --text-fs-legal-title--line-height: 1.02;
+  --text-fs-legal-title--letter-spacing: -0.035em;
+  --text-fs-legal-title-phone: 40px;
+  --text-fs-legal-title-phone--line-height: 1.04;
+  --text-fs-legal-title-phone--letter-spacing: -0.035em;
+  --text-fs-legal-intro: 20px;
+  --text-fs-legal-intro--line-height: 1.5;
+  --text-fs-summary: 17px;
+  --text-fs-summary--line-height: 1.35;
+  --text-fs-summary-phone: 16px;
+  --text-fs-summary-number: 15px;
+  --text-fs-legal-h2: clamp(30px, 2.6vw, 40px);
+  --text-fs-legal-h2--line-height: 1.1;
+  --text-fs-legal-h2--letter-spacing: -0.025em;
+  --text-fs-legal-h2-phone: 25px;
+  --text-fs-legal-h2-phone--line-height: 1.15;
+  --text-fs-legal-h2-phone--letter-spacing: -0.025em;
+  --text-fs-legal-number: 0.7em;
+  --text-fs-legal-number-phone: 0.72em;
+  --text-fs-legal-text: 18px;
+  --text-fs-legal-text--line-height: 1.65;
+  --text-fs-legal-text-phone: 16.5px;
+  --text-fs-legal-text-phone--line-height: 1.6;
+  --text-fs-legal-subtitle: 19px;
+  --text-fs-legal-subtitle--line-height: 1.65;
+  --text-fs-legal-subtitle-phone: 17px;
+  --text-fs-legal-subtitle-phone--line-height: 1.6;
+  --text-fs-legal-date: 16px;
+  --text-fs-legal-date-phone: 15px;
+  --text-fs-nf-number: clamp(260px, 30vw, 460px);
+  --text-fs-nf-number--line-height: 0.8;
+  --text-fs-nf-number--letter-spacing: -0.06em;
+  --text-fs-nf-number-phone: 120px;
+  --text-fs-nf-number-phone--line-height: 0.85;
+  --text-fs-nf-number-phone--letter-spacing: -0.06em;
+  --text-fs-nf-title: clamp(64px, 6.4vw, 104px);
+  --text-fs-nf-title--line-height: 1.02;
+  --text-fs-nf-title-phone: 44px;
+  --text-fs-nf-title-phone--line-height: 1.02;
+  --text-fs-nf-text: 20px;
+  --text-fs-nf-text--line-height: 1.5;
+  --text-fs-nf-text-phone: 17px;
+  --text-fs-nf-text-phone--line-height: 1.5;
+  --text-fs-nf-links: 17px;
+  --text-fs-nf-links--line-height: 1.7;
+  --text-fs-nf-links-phone: 16px;
+  --text-fs-nf-links-phone--line-height: 1.7;
+  --text-fs-nf-button: 20px;
+  --text-fs-contact-title: clamp(54px, 5vw, 80px);
+  --text-fs-contact-title--line-height: 1.02;
+  --text-fs-note: 15px;
+  --text-fs-note--line-height: 1.5;
+  --text-fs-note-phone: 14px;
+  --text-fs-note-phone--line-height: 1.5;
+  --text-fs-legend: 15px;
+  --text-fs-choice: 17px;
+  --text-fs-label: 14.5px;
+  --text-fs-hint-small: 14px;
+  --text-fs-input: 18px;
+  --text-fs-thanks: 22px;
+  --text-fs-send-phone: 16px;
+  --text-fs-question: 20px;
+  --text-fs-question--line-height: 1.25;
+  --text-fs-question--letter-spacing: -0.015em;
+  --text-fs-question-phone: 19px;
+  --text-fs-question-phone--line-height: 1.25;
+  --text-fs-question-phone--letter-spacing: -0.015em;
+  --text-fs-tab-terral: 1.12em;
+  --text-fs-formula-detail: 16px;
+  --text-fs-formula-detail--line-height: 1.2;
+
+  --text-fs-examples-sub: 20px;
+  --text-fs-examples-sub--line-height: 1.45;
+  --text-fs-demo-name: clamp(30px, 2.7vw, 44px);
+  --text-fs-demo-name--line-height: 1;
+  --text-fs-demo-trade: 15px;
+  --text-fs-project-status: 15px;
+  --text-fs-project-title: clamp(40px, 3.6vw, 58px);
+  --text-fs-project-title--line-height: 1;
+  --text-fs-project-title--letter-spacing: -0.045em;
+  --text-fs-project-text: 19px;
+  --text-fs-project-text--line-height: 1.45;
+  --text-fs-project-more: 16.5px;
+  --text-fs-project-more--line-height: 1.5;
+  --text-fs-fact-label: 13.5px;
+  --text-fs-fact: 15.5px;
+  --text-fs-fact-aa: 24px;
+  --text-fs-fact-aa--line-height: 1;
+  --text-fs-hint: 15px;
+  --text-fs-tab: 17px;
+  --text-fs-fact-phone: 13px;
+  --text-fs-fact-aa-phone: 20px;
+  --text-fs-fact-aa-phone--line-height: 1;
+  --text-fs-status-phone: 14.5px;
+  --text-fs-status-phone--line-height: 1.5;
+  --text-fs-tabs-more: 20px;
+  --text-fs-tabs-more--line-height: 1;
+
+  /* ----- Letter spacing ----- */
+  --tracking-normal: 0em;
+  --tracking-demo-instrument: -0.02em;
+  --tracking-demo-bricolage: -0.04em;
+  --tracking-title: -0.035em; /* titles of the finishing layers (700) */
+  --tracking-title-tight: -0.04em; /* titles at 600 on inner pages */
+
+  /* ----- Max widths ----- */
+  --container-closing-text: 26em;
+  --container-hero-sub: 34em;
+  --container-guarantee: 22em;
+  --container-examples-head: 640px;
+  --container-duo: 620px;
+  --container-body: 30em;
+  --container-page-intro: 32em;
+  --container-option-text: 46em;
+  --container-examples-sub: 32em;
+  --container-note: 24em;
+  --container-legal-intro: 26em;
+  --container-legal-text: 44em;
+  --container-nf-title: 9em;
+  --container-nf-links: 34em;
+}

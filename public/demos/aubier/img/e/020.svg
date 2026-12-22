@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+<defs><pattern id="p" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V3.2" stroke="#151513" stroke-width="1.1"/></pattern>
+<clipPath id="h"><ellipse cx="117" cy="130" rx="29" ry="38"/></clipPath></defs>
+<rect width="240" height="300" fill="#e6e4dd"/>
+<g stroke="#151513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="url(#p)"><circle cx="85.1" cy="118.4" r="9.5"/><circle cx="87.9" cy="105.7" r="9.5"/><circle cx="94.1" cy="94.8" r="9.5"/><circle cx="102.8" cy="87.0" r="9.5"/><circle cx="113.2" cy="83.3" r="9.5"/><circle cx="124.0" cy="83.9" r="9.5"/><circle cx="134.0" cy="89.0" r="9.5"/><circle cx="142.1" cy="97.8" r="9.5"/><circle cx="147.3" cy="109.4" r="9.5"/><circle cx="149.0" cy="122.4" r="9.5"/></g>
+<path fill="#e6e4dd" d="M106,164 L105,186 C87,190 26,200 18,300 L222,300 C214,200 147,190 129,186 L128,164 Z"/>
+<g fill="#e6e4dd"><ellipse cx="117" cy="130" rx="29" ry="38"/><path d="M89,132 c-7,0 -8,15 0,15 M145,132 c7,0 8,15 0,15"/></g>
+<g fill="url(#p)" stroke="none"><rect x="86" y="90" width="62" height="24" clip-path="url(#h)"/></g>
+<ellipse cx="117" cy="130" rx="29" ry="38" fill="none"/>
+<path fill="none" d="M102,186 C111,198 123,198 132,186"/>
+<g fill="none" stroke-width=".7" opacity=".5"><path d="M208,92 V168 M202,92 H214 M202,168 H214"/><path d="M117,16 V36 M117,250 V266" stroke-dasharray="6 3 1 3"/></g></g>
+<text x="208" y="184" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#151513" opacity=".5" text-anchor="middle">1:10</text>
+</svg>

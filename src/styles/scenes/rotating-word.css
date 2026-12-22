@@ -1,0 +1,40 @@
+/* Rotating word (y2.js / accueil-telephone-v4.css): each letter rises in turn. */
+.rotating-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-out-snap);
+  transition-delay: calc(var(--letter-index, 0) * 28ms);
+}
+.rotating-word-on .rotating-letter {
+  opacity: 1;
+  transform: none;
+}
+
+/* The trade at the top of the home page, on a green highlight (titres-essais-v4.css). */
+.word-highlight {
+  margin-left: 0.04em;
+  padding: 0.06em 0.14em 0.01em;
+  border-radius: 0.1em;
+  background: var(--color-green);
+  color: var(--color-night);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Lines rising one by one at opening (.monte of the design). */
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--rise-index, 0) * 90ms + 80ms);
+}
+.rise-1 { --rise-index: 1; }
+.rise-2 { --rise-index: 2; }
+.rise-3 { --rise-index: 3; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; transform: none; }
+}

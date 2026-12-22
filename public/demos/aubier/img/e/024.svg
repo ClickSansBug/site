@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+<defs><pattern id="p" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V3.2" stroke="#151513" stroke-width="1.1"/></pattern>
+<clipPath id="h"><ellipse cx="123" cy="130" rx="32" ry="41"/></clipPath></defs>
+<rect width="240" height="300" fill="#e6e4dd"/>
+<g stroke="#151513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="url(#p)"></g>
+<path fill="#e6e4dd" d="M112,167 L111,189 C93,193 26,203 18,300 L222,300 C214,203 153,193 135,189 L134,167 Z"/>
+<g fill="#e6e4dd"><ellipse cx="123" cy="130" rx="32" ry="41"/><path d="M92,132 c-7,0 -8,15 0,15 M154,132 c7,0 8,15 0,15"/></g>
+<g fill="url(#p)" stroke="none"><rect x="89" y="87" width="68" height="26" clip-path="url(#h)"/></g><path d="M115,87 L109,119 L87,130 Z" fill="#e6e4dd" stroke="none" clip-path="url(#h)"/>
+<ellipse cx="123" cy="130" rx="32" ry="41" fill="none"/>
+<path fill="none" d="M106,181 L106,197 C117,202 129,202 140,197 L140,181"/>
+<g fill="none" stroke-width=".7" opacity=".5"><path d="M208,89 V171 M202,89 H214 M202,171 H214"/><path d="M123,16 V36 M123,250 V266" stroke-dasharray="6 3 1 3"/></g></g>
+<text x="208" y="187" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#151513" opacity=".5" text-anchor="middle">1:10</text>
+</svg>

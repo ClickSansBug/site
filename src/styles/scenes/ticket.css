@@ -1,0 +1,41 @@
+/* The ticket of the pricing page (pages-ordi.css + tarifs-v8.css + tarifs-v10.css):
+   a sheet printed in a black panel, sticky while the page scrolls. Computer only. */
+.tk-zone { position: sticky; top: 96px; margin-top: 24px; padding: 30px; border-radius: 26px; background: var(--color-night); color: var(--color-cream);
+  display: flex; flex-direction: column; max-height: calc(100vh - 96px - 24px); }
+.tk-zone > * { flex: none; }
+.tk-tete { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 14.5px; font-weight: 600; }
+.tk-cadre { position: relative; flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+.tk-cadre::after { content: ""; position: absolute; left: 0; right: 6px; bottom: 0; height: 56px; pointer-events: none; background: linear-gradient(rgb(from var(--color-night) r g b / 0), var(--color-night)); opacity: 0; transition: opacity 0.25s; }
+.tk-cadre.reste::after { opacity: 1; }
+.tk-mask { position: relative; flex: 0 1 auto; min-height: 0; padding: 0 6px 0 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-green) transparent; }
+.tk-mask::-webkit-scrollbar { width: 6px; }
+.tk-mask::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--color-green); }
+.tk { position: relative; padding: 22px 22px 0; border-radius: 2px; background: var(--color-white); color: var(--color-night); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tk.imprime { animation: tk-advance 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes tk-advance { 0% { transform: translateY(-14px); } 100% { transform: none; } }
+.tk-logo { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; }
+.tk-logo b { font-weight: 500; color: var(--color-green-deep); }
+.tk-titre { margin-top: 14px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.tk-date { margin-top: 2px; font-size: 14px; }
+.tk hr { margin: 14px 0; border: 0; border-top: 1px solid rgb(from var(--color-night) r g b / 0.45); }
+.tk-l { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; font-size: 15px; line-height: 1.35; }
+.tk-l span:last-child { white-space: nowrap; font-weight: 600; }
+.tk-l.neuf { animation: tk-line 0.5s steps(6) both; }
+@keyframes tk-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.tk-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; font-weight: 600; }
+.tk-total b { font-size: 40px; font-weight: 900; letter-spacing: -0.04em; }
+.tk-total small { font-size: 15px; font-weight: 500; margin-right: 4px; }
+.tk-bulletin { display: block; position: relative; margin: 16px -22px 0; padding: 18px 22px; border-top: 2px dashed var(--color-night); background: var(--ticket-receipt); }
+.tk-bulletin::before { content: ""; position: absolute; left: 18px; top: -13px; width: 24px; height: 24px; background: var(--ticket-receipt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141C17' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.1 8.1 20 20M8.1 15.9 20 4'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.tb-t { font-size: 13px; font-weight: 700; }
+.tb-l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 6px; font-size: 15px; }
+.tb-l > :first-child { min-width: 0; }
+.tb-l b { flex: none; white-space: nowrap; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.tb-p { margin-top: 4px; font-size: 13.5px; }
+.tk-petit { margin-top: 12px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.45; }
+.tk-go { margin-top: 22px; display: flex; justify-content: space-between; align-items: center; padding: 17px 20px; border-radius: 4px; background: var(--color-green); color: var(--color-night); font-size: 18px; font-weight: 600; text-decoration: none; transition: background-color 0.3s; }
+.tk-go span { transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.tk-go:hover { background: var(--color-cream); }
+.tk-go:hover span { transform: translateX(6px); }
+.tk-note { margin-top: 12px; font-size: 14px; line-height: 1.45; }
+.tk-zone { --ticket-receipt: #fbfaf6; }

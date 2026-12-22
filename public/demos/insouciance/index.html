@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insouciance, glacier sur le quai</title>
+<meta name="description" content="Glaces et sorbets faits chaque matin, sur le quai. Projet conceptuel imaginé par ClickSansBug.">
+<meta name="robots" content="noindex">
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-ext-standard-italic.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-standard-italic.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+:root {
+  --vanille: #f5eddc;
+  --papier: #fffdf6;
+  --cerise: #7a2635;
+  --cerise-f: #4a1c24;
+  --pistache: #cfd9b4;
+  --caramel: #b5793f;
+  --choco: #3a2420;
+  --ligne: rgba(74, 28, 36, 0.2);
+  --disp: "Bricolage Grotesque", system-ui, sans-serif;
+  --note: "Fraunces", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; background: var(--vanille); color: var(--choco); font-family: var(--disp); font-size: 16px; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { margin: 0; }
+.note { font-family: var(--note); font-style: italic; font-weight: 400; color: var(--caramel); }
+.petit { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; margin: 0; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 50; background: var(--papier); padding: 8px 12px; }
+
+/* Boutons : trois formes différentes */
+.btn { display: inline-flex; align-items: center; gap: .5em; font-size: 15px; font-weight: 600; transition: background .25s, color .25s, transform .25s; }
+.btn-plein { background: var(--cerise); color: var(--papier); border-radius: 3px; padding: 14px 22px; }
+.btn-plein:hover { background: var(--cerise-f); }
+.btn-ovale { border: 1px solid var(--cerise-f); border-radius: 50%; padding: 16px 30px; }
+.btn-ovale:hover { background: var(--cerise-f); color: var(--vanille); }
+.btn-creme { background: var(--papier); color: var(--cerise-f); border-radius: 999px; padding: 20px 34px; }
+.btn-creme:hover { transform: translateX(6px); }
+
+/* Logo : le nom en italique, un cornet au trait */
+.logo { display: inline-flex; align-items: center; gap: 6px; font-family: var(--note); font-style: italic; font-size: 24px; line-height: 1; color: var(--cerise); }
+.logo svg { width: 16px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* En-tête */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(245, 237, 220, .94); backdrop-filter: blur(6px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 12px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--ligne); }
+.nav { display: flex; gap: 28px; font-size: 14px; font-weight: 600; }
+.nav a:hover { color: var(--caramel); }
+.top-d { display: flex; justify-content: flex-end; align-items: center; gap: 22px; font-size: 13.5px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--caramel); }
+.badge.ouvert i { background: #5e8a4f; animation: ping 2.4s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(94, 138, 79, .5); } 70% { box-shadow: 0 0 0 8px rgba(94, 138, 79, 0); } 100% { box-shadow: 0 0 0 0 rgba(94, 138, 79, 0); } }
+
+/* 1 · Le mot géant, la devanture, la carte des horaires */
+.mot { margin: 0; padding: clamp(10px, 1.4vw, 20px) clamp(10px, 1.6vw, 24px) clamp(22px, 2.6vw, 44px); font-weight: 800; font-variation-settings: "opsz" 96; font-size: clamp(56px, 20.4vw, 388px); line-height: .86; letter-spacing: -.06em; color: var(--cerise); white-space: nowrap; }
+.mot .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mot .l { display: inline-block; animation: monte .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes monte { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+.hero { display: grid; grid-template-columns: minmax(300px, 4fr) 8fr; border-top: 1px solid var(--ligne); position: relative; }
+.hero-txt { padding: clamp(24px, 3vw, 48px) clamp(16px, 3vw, 40px); border-right: 1px solid var(--ligne); display: flex; flex-direction: column; gap: 22px; }
+.claim { margin: 0; font-weight: 700; font-variation-settings: "opsz" 48; font-size: clamp(30px, 3.1vw, 50px); line-height: .98; letter-spacing: -.03em; text-transform: uppercase; color: var(--cerise-f); }
+.lead { margin: 0; max-width: 34ch; color: rgba(58, 36, 32, .8); }
+.signe { margin: 0; font-size: clamp(30px, 2.6vw, 40px); line-height: 1; transform: rotate(-4deg); transform-origin: left; color: var(--cerise); }
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: auto; }
+.hero-photo { height: clamp(420px, 62vh, 680px); overflow: hidden; }
+.hero-photo img { object-position: 50% 55%; }
+.fiche { position: absolute; right: clamp(16px, 4vw, 64px); bottom: -64px; width: clamp(220px, 19vw, 290px); background: var(--cerise); color: var(--papier); padding: 22px 22px 18px; transform: rotate(3deg); box-shadow: 0 24px 50px -24px rgba(74, 28, 36, .55); z-index: 2; text-align: center; }
+.fiche .logo { color: var(--vanille); font-size: 28px; }
+.fiche .trait { stroke: var(--papier); width: 70%; margin: 10px auto; display: block; }
+.fiche-h { border-top: 1px solid rgba(255, 253, 246, .5); padding-top: 10px; font-size: 13px; }
+.fiche-h p { margin: 0 0 6px; font-family: var(--note); font-style: italic; font-size: 16px; }
+.fiche-h dl { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 18px; row-gap: 2px; margin: 0; }
+.fiche-h dt { text-align: left; } .fiche-h dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.trait { fill: none; stroke: var(--choco); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Bandeau */
+.bande { background: var(--cerise-f); color: var(--vanille); overflow: hidden; padding: 13px 0; font-size: 15px; font-weight: 600; }
+.bande-rail { display: flex; width: max-content; animation: defile 38s linear infinite; }
+.bande-rail span { padding-right: 28px; white-space: nowrap; }
+.bande em { font-style: normal; color: var(--pistache); padding-right: 28px; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* 2 · La carte imprimée */
+.carte { background: var(--pistache); display: grid; grid-template-columns: 5fr 6fr; border-bottom: 1px solid var(--ligne); }
+.carte-photo { position: relative; min-height: 680px; border-right: 1px solid var(--ligne); overflow: hidden; }
+.carte-photo img { position: absolute; inset: 0; object-position: 50% 60%; }
+.carte-photo figcaption { position: absolute; left: 16px; bottom: 16px; background: var(--vanille); padding: 7px 12px; font-size: 13.5px; }
+.feuille { position: relative; background: var(--papier); align-self: center; margin: clamp(24px, 4vw, 64px); padding: clamp(22px, 3vw, 44px); }
+.feuille-t { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--cerise); padding-bottom: 10px; margin-bottom: 10px; }
+.feuille-t h2 { margin: 0; font-weight: 700; font-variation-settings: "opsz" 96; font-size: clamp(64px, 8vw, 120px); line-height: .8; letter-spacing: -.05em; color: var(--cerise); }
+.feuille-t .logo { flex-direction: column; font-size: clamp(22px, 2vw, 28px); }
+.feuille-t small { font-family: var(--disp); font-style: normal; font-size: 12px; color: var(--choco); }
+.rang { display: grid; grid-template-columns: 1fr clamp(96px, 11vw, 150px); gap: 24px; align-items: center; padding: 16px 0; }
+.rang:nth-child(odd) { grid-template-columns: clamp(96px, 11vw, 150px) 1fr; }
+.rang:nth-child(odd) .trait { order: -1; }
+.rang h3 { margin: 0 0 6px; font-weight: 700; font-size: clamp(30px, 3vw, 44px); letter-spacing: -.04em; line-height: 1; color: var(--cerise); }
+.rang ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.rang li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dotted var(--ligne); }
+.rang li span:last-child { font-variant-numeric: tabular-nums; }
+.coeur { color: var(--caramel); margin-left: 6px; }
+.feuille .trait { stroke: var(--cerise-f); width: 100%; }
+.feuille-p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0 64px; padding-top: 12px; border-top: 1px solid var(--cerise); font-size: 13.5px; }
+.feuille .note { position: absolute; left: -54px; bottom: -28px; max-width: 230px; margin: 0; font-size: 21px; line-height: 1.1; transform: rotate(-5deg); background: var(--vanille); padding: 10px 14px; }
+
+/* 3 · Le triporteur */
+.tri { background: var(--cerise-f); color: var(--papier); padding: clamp(56px, 7vw, 110px) clamp(16px, 3vw, 40px) clamp(56px, 6vw, 90px); overflow: hidden; }
+.tri-t { display: grid; gap: 18px; }
+.tri-t .petit { color: var(--pistache); }
+.tri-titre { margin: 0; display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 4vw; font-weight: 800; font-variation-settings: "opsz" 96; font-size: clamp(60px, 11.5vw, 190px); line-height: .86; letter-spacing: -.06em; }
+.tt-a { color: var(--papier); }
+.tt-b { color: var(--pistache); margin-left: auto; }
+.scene { margin: clamp(8px, 2vw, 24px) 0 clamp(28px, 4vw, 56px); border-bottom: 1px solid rgba(255, 253, 246, .25); }
+.ape { width: min(880px, 100%); display: block; margin: 0 auto; overflow: visible; fill: none; stroke: var(--papier); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ape text { fill: var(--papier); stroke: none; font-family: var(--note); font-style: italic; font-size: 30px; }
+.sol { stroke-dasharray: 2 10; opacity: .6; }
+.tri-g { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.evts { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 253, 246, .3); }
+.evts li { display: grid; grid-template-columns: 48px 1fr 1.3fr 32px; align-items: baseline; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255, 253, 246, .3); transition: padding .3s, color .3s; }
+.evts li:hover { padding-left: 14px; color: var(--pistache); }
+.evts .n { font-size: 13px; opacity: .7; font-variant-numeric: tabular-nums; }
+.evts .t { font-weight: 700; font-size: clamp(28px, 3vw, 44px); letter-spacing: -.04em; line-height: 1; }
+.evts .d { font-size: 14.5px; opacity: .85; }
+.evts .a { font-size: 22px; text-align: right; }
+.tri-c { display: grid; gap: 24px; justify-items: start; }
+.tri-photo { position: relative; width: min(100%, 480px); aspect-ratio: 3 / 2; transform: rotate(-2deg); border: 10px solid var(--papier); }
+.tri-photo figcaption { position: absolute; right: -28px; top: -30px; background: var(--cerise-f); padding: 4px 10px; transform: rotate(-6deg); font-size: 22px; color: var(--pistache); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tri-titre { view-timeline: --titre block; }
+    .tt-a { animation: fonce linear both; animation-timeline: --titre; animation-range: entry 40% cover 60%; }
+    .tt-b { animation: glisse linear both; animation-timeline: --titre; animation-range: entry 40% cover 60%; }
+    .scene { view-timeline: --scene block; }
+    .ape { animation: roule linear both; animation-timeline: --scene; animation-range: entry 0% exit 40%; }
+    .ape-c path, .roue circle:first-child { stroke-dasharray: 1; animation: trace linear both; animation-timeline: --scene; animation-range: entry 0% cover 45%; }
+    .roue { animation: tourne linear both; animation-timeline: --scene; animation-range: entry 0% exit 40%; }
+    .ape text { animation: apparait linear both; animation-timeline: --scene; animation-range: cover 30% cover 50%; }
+    .ape-v { animation: cahot .9s ease-in-out infinite; }
+  }
+}
+@keyframes fonce { from { color: var(--papier); } to { color: #c9707f; } }
+@keyframes glisse { from { color: var(--pistache); transform: translateX(8vw); } to { color: #ffffff; transform: none; } }
+@keyframes roule { from { transform: translateX(-75%); } to { transform: translateX(22%); } }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tourne { from { transform: rotate(-900deg); } to { transform: rotate(0); } }
+@keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cahot { 50% { transform: translateY(-2px); } }
+
+/* 4 · Nous et venir */
+.nous { display: grid; grid-template-columns: 7fr 5fr; border-top: 1px solid var(--ligne); }
+.nous-photos { position: sticky; top: 64px; align-self: start; padding: clamp(28px, 4vw, 64px) 0 clamp(90px, 9vw, 140px) clamp(16px, 3vw, 40px); }
+.nous-grande { position: relative; aspect-ratio: 16 / 9; }
+.nous-grande figcaption { position: absolute; left: 18px; top: -16px; background: var(--vanille); padding: 4px 10px; font-size: 21px; transform: rotate(-3deg); }
+.polaroid { position: absolute; width: clamp(130px, 13vw, 190px); aspect-ratio: 4 / 5; background: var(--papier); padding: 8px 8px 26px; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .4); }
+.polaroid.a { right: clamp(80px, 7.5vw, 120px); bottom: clamp(20px, 3vw, 44px); transform: rotate(-5deg); }
+.polaroid.b { right: clamp(-28px, -1.6vw, -10px); bottom: clamp(48px, 5vw, 80px); transform: rotate(6deg); }
+.nous-txt { border-left: 1px solid var(--ligne); padding: clamp(28px, 4vw, 64px) clamp(16px, 3vw, 48px); display: flex; flex-direction: column; gap: 20px; }
+.nous-txt h2 { margin: 0; font-weight: 700; font-variation-settings: "opsz" 48; font-size: clamp(36px, 4.2vw, 64px); line-height: .95; letter-spacing: -.04em; text-transform: uppercase; color: var(--cerise-f); }
+.nous-txt > p { margin: 0; max-width: 46ch; color: rgba(58, 36, 32, .8); }
+.boules { width: min(100%, 360px); height: auto; }
+.boules circle { transform-box: fill-box; transform-origin: 50% 100%; }
+.venir { margin-top: auto; padding-top: 20px; border-top: 2px solid var(--cerise); display: grid; gap: 16px; }
+.adr { margin: 0; font-weight: 700; font-size: clamp(26px, 2.4vw, 36px); letter-spacing: -.035em; line-height: 1; color: var(--cerise); }
+.adr span { display: block; margin-top: 6px; font-weight: 400; font-size: 14.5px; letter-spacing: 0; color: var(--choco); }
+.lignes { margin: 0; display: grid; gap: 8px; }
+.lignes > div { display: grid; grid-template-columns: 82px 1fr; gap: 12px; }
+.lignes dt { font-family: var(--note); font-style: italic; font-size: 17px; color: var(--caramel); line-height: 1.3; }
+.lignes dd { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.savoir { margin: 0; font-size: 14px; color: rgba(58, 36, 32, .75); }
+.pied { grid-column: 1 / -1; background: var(--cerise); color: var(--papier); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 30px clamp(16px, 3vw, 40px) 22px; font-size: 13.5px; }
+.pied .logo { color: var(--vanille); font-size: clamp(34px, 3.4vw, 48px); }
+.pied .logo svg { width: 26px; height: 42px; }
+.pied p { margin: 0; max-width: 46ch; text-align: right; opacity: .85; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .boules circle { animation: pose linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    .boules circle:nth-of-type(2) { animation-range: entry 28% cover 46%; }
+    .boules circle:nth-of-type(3) { animation-range: entry 36% cover 52%; }
+  }
+}
+@keyframes pose { from { transform: translateY(-60px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Téléphone */
+@media (max-width: 860px) {
+  .nav, .langue { display: none; }
+  .top { grid-template-columns: auto 1fr; }
+  .mot { font-size: 20.4vw; letter-spacing: -.065em; padding-top: 8px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-txt { border-right: 0; border-bottom: 1px solid var(--ligne); }
+  .hero-photo { height: 64vh; min-height: 400px; }
+  .fiche { bottom: -40px; right: 16px; width: 200px; padding: 16px; }
+  .carte, .nous, .tri-g { grid-template-columns: 1fr; }
+  .carte-photo { min-height: 72vh; border-right: 0; }
+  .feuille { margin: 28px 12px 48px; padding: 20px 16px; }
+  .feuille .note { left: 4px; bottom: -44px; font-size: 18px; max-width: 210px; }
+  .evts li { grid-template-columns: 34px 1fr 24px; }
+  .evts .d { grid-column: 2; }
+  .evts .a { grid-column: 3; grid-row: 1; }
+  .tt-b { margin-left: 0; }
+  .tri-photo figcaption { right: 10px; font-size: 18px; }
+  .nous-photos { position: relative; top: auto; padding-right: 16px; padding-bottom: 150px; }
+  .polaroid { width: 130px; }
+  .polaroid.a { right: 128px; bottom: 0; }
+  .polaroid.b { right: 10px; bottom: 14px; }
+  .nous-txt { border-left: 0; }
+  .lignes > div { grid-template-columns: 1fr; gap: 2px; }
+  .pied { flex-direction: column; align-items: flex-start; }
+  .pied p { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .mot .l, .bande-rail, .badge.ouvert i { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#carte">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cornet" viewBox="0 0 16 26"><circle cx="8" cy="6.5" r="5.2" /><path d="M2.6 9.5 8 24.5l5.4-15M4.4 12.5h7.2" /></symbol>
+</svg>
+
+<header class="top">
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#carte">La carte</a>
+    <a href="#triporteur">Le triporteur</a>
+    <a href="#nous">Nous</a>
+  </nav>
+  <a href="#" class="logo" aria-label="Insouciance, retour en haut"><svg><use href="#cornet" /></svg>insouciance</a>
+  <div class="top-d">
+    <span class="badge" id="badge"><i aria-hidden="true"></i><span>Mardi à dimanche, dès midi</span></span>
+    <span class="langue"><b>FR</b> / DE</span>
+  </div>
+</header>
+
+<main>
+<section>
+  <h1 class="mot" aria-label="Glacier Insouciance"><span class="cache">Glacier </span><span aria-hidden="true" id="mot">insouciance</span></h1>
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="claim">Une glace, le lac en face, et Moka sur la marche.</p>
+      <p class="lead">Glaces et sorbets turbinés chaque matin, avec le lait d'une ferme voisine et les fruits du marché. Sur le quai, à deux pas du port.</p>
+      <p class="signe note">une boule à la fois.</p>
+      <div class="ctas">
+        <a class="btn btn-plein" href="#carte">Voir la carte</a>
+        <a class="btn btn-ovale" href="#venir">Venir au glacier</a>
+      </div>
+    </div>
+    <figure class="hero-photo"><img src="img/devanture.webp" alt="La devanture en bois sculpté du glacier, la vitrine des glaces allumée" width="1800" height="1200" fetchpriority="high"></figure>
+    <aside class="fiche" aria-label="Horaires">
+      <span class="logo"><svg><use href="#cornet" /></svg>insouciance</span>
+      <svg class="trait" viewBox="0 0 220 150" aria-hidden="true">
+        <path d="M60 64h100l-50 76z" /><path d="M70 80h80M80 96h60M92 112h36" />
+        <circle cx="86" cy="50" r="22" /><circle cx="134" cy="50" r="22" /><circle cx="110" cy="26" r="22" />
+        <path d="M30 140h20M170 140h20" />
+      </svg>
+      <div class="fiche-h">
+        <p>heures d'ouverture</p>
+        <dl><dt>Mar à ven</dt><dd>12h à 21h</dd><dt>Sam et dim</dt><dd>11h à 22h</dd><dt>Lundi</dt><dd>fermé</dd></dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true"><div class="bande-rail" id="bande"></div></div>
+
+<section class="carte" id="carte">
+  <figure class="carte-photo">
+    <img src="img/interieur.webp" alt="Le comptoir clair et les tabourets orange du glacier" width="1400" height="2112" loading="lazy">
+    <figcaption>Douze tabourets, et tout à emporter</figcaption>
+  </figure>
+  <div class="feuille">
+    <div class="feuille-t">
+      <h2>carte</h2>
+      <span class="logo"><svg><use href="#cornet" /></svg>insouciance<small>une boule à la fois</small></span>
+    </div>
+    <div class="rang">
+      <div>
+        <h3>les crèmes</h3>
+        <ul>
+          <li><span>Vanille de Madagascar</span><span>4.50</span></li>
+          <li><span>Pistache<b class="coeur" aria-label="un de nos favoris">♥</b></span><span>5.50</span></li>
+          <li><span>Chocolat noir</span><span>4.50</span></li>
+          <li><span>Caramel au beurre salé<b class="coeur" aria-label="un de nos favoris">♥</b></span><span>5.00</span></li>
+          <li><span>Stracciatella</span><span>4.50</span></li>
+        </ul>
+      </div>
+      <svg class="trait" viewBox="0 0 140 130" aria-hidden="true"><path d="M44 58h52l-26 64z" /><path d="M50 72h40M58 88h24" /><circle cx="70" cy="40" r="24" /><path d="M54 26c6-6 14-8 22-4" /></svg>
+    </div>
+    <div class="rang">
+      <div>
+        <h3>les sorbets</h3>
+        <ul>
+          <li><span>Framboise</span><span>4.50</span></li>
+          <li><span>Citron et basilic<b class="coeur" aria-label="un de nos favoris">♥</b></span><span>4.50</span></li>
+          <li><span>Fraise</span><span>4.50</span></li>
+          <li><span>Abricot du Valais</span><span>4.50</span></li>
+          <li><span>Mangue et passion</span><span>5.00</span></li>
+        </ul>
+      </div>
+      <svg class="trait" viewBox="0 0 140 130" aria-hidden="true"><ellipse cx="62" cy="74" rx="40" ry="30" /><path d="M22 74c10-6 70-6 80 0M102 70l14-6M58 44c4-10 14-16 24-14-2 10-12 16-24 14z" /><path d="M40 60l6 8M60 56v10M80 60l-6 8" /></svg>
+    </div>
+    <div class="rang">
+      <div>
+        <h3>à côté</h3>
+        <ul>
+          <li><span>Affogato</span><span>6.50</span></li>
+          <li><span>Coupe insouciance<b class="coeur" aria-label="un de nos favoris">♥</b></span><span>9.50</span></li>
+          <li><span>Milkshake</span><span>7.50</span></li>
+          <li><span>Gaufre</span><span>5.50</span></li>
+          <li><span>Cornet maison</span><span>+1.00</span></li>
+        </ul>
+      </div>
+      <svg class="trait" viewBox="0 0 140 130" aria-hidden="true"><path d="M26 58h88c0 22-20 36-44 36S26 80 26 58zM70 94v20M50 118h40" /><circle cx="52" cy="46" r="13" /><circle cx="78" cy="42" r="15" /><path d="M96 20l-8 30M100 24l-6 2" /></svg>
+    </div>
+    <p class="feuille-p"><span>Cornet ou pot, même prix · deux boules 8.50</span><span>Carte et mobile uniquement</span></p>
+    <p class="note">le dimanche : la glace à la tarte à la crème, recette de la grand-mère de Léa</p>
+  </div>
+</section>
+
+<section class="tri" id="triporteur">
+  <div class="tri-t">
+    <p class="petit">Triporteur à glaces, pour vos événements</p>
+    <h2 class="tri-titre"><span class="tt-a">la glace</span><span class="tt-b">se déplace.</span></h2>
+  </div>
+  <div class="scene">
+    <svg class="ape" viewBox="0 0 640 380" role="img" aria-label="Dessin du triporteur à glaces">
+      <g class="ape-v">
+        <g class="ape-c">
+          <path pathLength="1" d="M58 118h372l-14-34H74z" />
+          <path pathLength="1" d="M58 118q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0q15 20 31 0" />
+          <path pathLength="1" d="M74 140h340v162H74z" />
+          <path pathLength="1" d="M108 164h232v78H108zM100 242h248" />
+          <path pathLength="1" d="M150 242v-34h14v34M190 242v-46l10-12 10 12v46M236 242v-30h18v30M282 242v-40c0-8 16-8 16 0v40" />
+          <path pathLength="1" d="M414 302V160q0-50 52-56h40q48 6 58 66l10 132z" />
+          <path pathLength="1" d="M434 176v-42q4-14 34-14h36q30 4 38 56z" />
+          <path pathLength="1" d="M520 210h20M60 302h560" />
+          <path pathLength="1" d="M108 302q50-56 100 0M462 302q50-56 100 0" />
+          <path pathLength="1" d="M244 84V30M244 30l-90 36h180z" />
+        </g>
+        <text x="244" y="282" text-anchor="middle">insouciance</text>
+      </g>
+      <g class="roue" style="transform-origin:158px 312px"><circle pathLength="1" cx="158" cy="312" r="36" /><circle cx="158" cy="312" r="10" /><path d="M158 276v72M122 312h72" /></g>
+      <g class="roue" style="transform-origin:512px 312px"><circle pathLength="1" cx="512" cy="312" r="36" /><circle cx="512" cy="312" r="10" /><path d="M512 276v72M476 312h72" /></g>
+      <path class="sol" d="M0 350h640" />
+    </svg>
+  </div>
+  <div class="tri-g">
+    <ul class="evts">
+      <li><span class="n">01</span><span class="t">Mariages</span><span class="d">Le dessert du soir, servi depuis le triporteur.</span><span class="a" aria-hidden="true">→</span></li>
+      <li><span class="n">02</span><span class="t">Entreprises</span><span class="d">Fêtes d'été, lancements, pauses d'équipe.</span><span class="a" aria-hidden="true">→</span></li>
+      <li><span class="n">03</span><span class="t">Sport</span><span class="d">Arrivées de course, tournois, plages.</span><span class="a" aria-hidden="true">→</span></li>
+      <li><span class="n">04</span><span class="t">Fêtes privées</span><span class="d">Anniversaires, jardins, terrasses.</span><span class="a" aria-hidden="true">→</span></li>
+    </ul>
+    <div class="tri-c">
+      <figure class="tri-photo"><img src="img/triporteur.webp" alt="Le triporteur turquoise et son parasol rayé, garé au soleil" width="1200" height="800" loading="lazy"><figcaption class="note">le premier marché, en 2023</figcaption></figure>
+      <a class="btn btn-creme" href="mailto:bonjour@insouciance.example?subject=Triporteur">Demander une date →</a>
+    </div>
+  </div>
+</section>
+
+<section class="nous" id="nous">
+  <div class="nous-photos">
+    <figure class="nous-grande"><img src="img/triporteur-mer.webp" alt="Le triporteur bleu garé au bord de l'eau" width="1800" height="1009" loading="lazy"><figcaption class="note">les débuts, au bord de l'eau</figcaption></figure>
+    <figure class="polaroid a"><img src="img/cornet.webp" alt="Un cornet framboise et vanille tenu devant un mur rose" width="500" height="750" loading="lazy"></figure>
+    <figure class="polaroid b"><img src="img/chien.webp" alt="Un petit chien qui goûte une glace" width="500" height="331" loading="lazy"></figure>
+  </div>
+  <div class="nous-txt">
+    <h2>Léa, Sam, et Moka qui surveille.</h2>
+    <p>Un triporteur sur les quais en 2023, deux étés à tester les parfums sur les passants, puis une arcade face au lac au printemps 2026. Le lait vient d'une ferme à vingt minutes, les fruits du marché du samedi.</p>
+    <svg class="boules trait" viewBox="0 0 360 150" aria-hidden="true">
+      <path d="M20 140h320" /><path d="M150 96h60l-30 44z" />
+      <circle cx="166" cy="84" r="16" /><circle cx="194" cy="84" r="16" /><circle cx="180" cy="60" r="16" />
+      <path d="M60 140v-34c0-10 20-10 20 0v34M280 140l-10-40h40l-10 40" />
+    </svg>
+    <div class="venir" id="venir">
+      <p class="adr">Quai des Nénuphars 12<span>À deux pas du port, arrêt de bus « Le Quai »</span></p>
+      <dl class="lignes">
+        <div><dt>Horaires</dt><dd>Mar à ven 12h à 21h · Sam et dim 11h à 22h · Lundi fermé · Fermé de novembre à février</dd></div>
+        <div><dt>Contact</dt><dd>bonjour@insouciance.example · 000 000 00 00 · @insouciance</dd></div>
+      </dl>
+      <p class="savoir">Carte et mobile uniquement. Chiens bienvenus, avec leur petite boule offerte.</p>
+    </div>
+  </div>
+  <footer class="pied">
+    <span class="logo"><svg><use href="#cornet" /></svg>insouciance</span>
+    <p>Insouciance est un projet conceptuel imaginé par ClickSansBug. Glacier, personnes et adresse fictifs. Photos : Unsplash.</p>
+  </footer>
+</section>
+</main>
+
+<script>
+(() => {
+  // Le mot géant monte lettre par lettre
+  const m = document.getElementById('mot');
+  m.innerHTML = [...m.textContent].map((c, i) => `<span class="l" style="--i:${i}">${c}</span>`).join('');
+
+  // Bandeau
+  const items = ['Glaces maison', 'Sorbets de saison', 'Cornets du matin', 'Triporteur à glaces', 'Chiens bienvenus', 'Une boule à la fois'];
+  const one = items.map(t => `<span>${t}</span><em>✳</em>`).join('');
+  document.getElementById('bande').innerHTML = one + one;
+
+  // Ouvert ou fermé, à l'heure de Zurich
+  const H = { 0: [11, 22], 1: null, 2: [12, 21], 3: [12, 21], 4: [12, 21], 5: [12, 21], 6: [11, 22] };
+  const jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Zurich' }));
+  const h = now.getHours() + now.getMinutes() / 60, t = H[now.getDay()];
+  const b = document.getElementById('badge'), l = b.querySelector('span');
+  if (t && h >= t[0] && h < t[1]) { b.classList.add('ouvert'); l.textContent = `Ouvert, jusqu'à ${t[1]}h`; }
+  else for (let i = t && h < t[0] ? 0 : 1; i < 8; i++) {
+    const d = (now.getDay() + i) % 7, s = H[d];
+    if (s) { l.textContent = `Fermé, on rouvre ${i === 0 ? "aujourd'hui" : i === 1 ? 'demain' : jours[d]} à ${s[0]}h`; break; }
+  }
+})();
+</script>
+</body>
+</html>

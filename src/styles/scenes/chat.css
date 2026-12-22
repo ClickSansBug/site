@@ -1,0 +1,42 @@
+/* Questions fréquentes: the answers arrive as chat bubbles (pages-ordi.css on
+   computer, finitions-tel-v3.css on phone). */
+.fq-panneau { --chat-bubble: #222c25; position: sticky; top: 96px; margin-top: 24px; display: flex; flex-direction: column; height: calc(100vh - 120px); min-height: 520px; max-height: 760px; overflow: hidden; border-radius: 26px; background: var(--color-night); color: var(--color-cream); }
+.fq-entete { display: flex; align-items: center; gap: 16px; padding: 18px 26px 16px; border-bottom: 1px solid rgb(from var(--color-cream) r g b / 0.14); }
+.fq-bustes { display: flex; }
+.fq-bustes .qui { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--color-green); box-shadow: 0 0 0 3px var(--color-night); }
+.fq-bustes .qui + .qui { margin-left: -12px; background: var(--color-cream); }
+.fq-bustes .qui svg { width: 100%; height: auto; display: block; transform: translateY(6%) scale(1.35); transform-origin: 50% 20%; }
+.fq-entete p { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.fq-entete small { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; }
+.fq-entete small i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+.fq-fil { flex: 1; overflow-y: auto; padding: 24px 26px 30px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgb(from var(--color-cream) r g b / 0.2) transparent; }
+.fq-fil .bu { max-width: 82%; padding: 13px 17px 14px; border-radius: 18px 18px 18px 5px; background: var(--chat-bubble); font-size: 16.5px; line-height: 1.5; animation: chat-bubble 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) both; transform-origin: 0 100%; }
+.fq-fil .bu b { display: block; margin-bottom: 3px; font-size: 13.5px; font-weight: 600; color: var(--color-green); }
+.fq-fil .bu.moi { align-self: flex-end; border-radius: 18px 18px 5px 18px; background: var(--color-green); color: var(--color-night); font-weight: 600; transform-origin: 100% 100%; }
+.fq-fil .bu.ecrit { display: flex; gap: 5px; padding: 17px 18px; }
+.fq-fil .bu.ecrit i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-cream); animation: chat-dot 1s ease-in-out infinite; }
+.fq-fil .bu.ecrit i:nth-child(2) { animation-delay: 0.15s; }
+.fq-fil .bu.ecrit i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-dot { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes chat-bubble { from { opacity: 0; transform: scale(0.85) translateY(8px); } }
+.fq-pied { padding: 16px 26px 20px; border-top: 1px solid rgb(from var(--color-cream) r g b / 0.14); font-size: 15.5px; }
+.fq-pied a { color: var(--color-cream); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--color-green); }
+
+/* Phone: the answer arrives as a bubble under the question. */
+.fq-bu { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 2px 0 20px; }
+.fq-bu .tape { display: flex; gap: 4px; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: var(--color-night); }
+.fq-bu .tape i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-green); animation: fq-tape 1s ease-in-out infinite; }
+.fq-bu .tape i:nth-child(2) { animation-delay: 0.15s; }
+.fq-bu .tape i:nth-child(3) { animation-delay: 0.3s; }
+.fq-bu .bu { max-width: 92%; margin: 0; padding: 12px 15px 13px; border-radius: 16px 16px 16px 4px; background: var(--color-night); color: var(--color-cream); font-size: 16px; line-height: 1.5; }
+.fq-bu .bu b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--color-green); }
+[data-open] .fq-bu .tape { animation: fq-part 0.01s 0.7s forwards; }
+[data-open] .fq-bu .bu { opacity: 0; animation: fq-bulle 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) 0.7s forwards; transform-origin: 0 100%; }
+[data-accordion-item]:not([data-open]) .fq-bu .bu { opacity: 0; }
+@keyframes fq-tape { 50% { transform: translateY(-3px); opacity: 0.5; } }
+@keyframes fq-part { to { display: none; height: 0; padding: 0; opacity: 0; } }
+@keyframes fq-bulle { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fq-bu .tape { display: none; }
+  [data-open] .fq-bu .bu { animation: none; opacity: 1; }
+}

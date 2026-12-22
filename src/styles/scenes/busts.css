@@ -1,0 +1,10 @@
+/* Line-drawn busts (bustes4.js, accueil-telephone-v4.css). */
+.buste { display: block; width: 100%; height: auto; overflow: visible; }
+.b-trait { stroke: var(--color-ink); }
+.b-fond { fill: var(--color-paper); }
+.b-tete { transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.b-tete-a { transform-origin: 121px 175px; }
+.b-tete-r { transform-origin: 119px 175px; }
+.hoche .b-tete { animation: hoche 0.9s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes hoche { 30% { transform: rotate(-7deg); } 65% { transform: rotate(4deg); } }
+.h-suivent .b-tete { transition: transform 0.15s linear; }

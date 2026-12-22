@@ -1,0 +1,11 @@
+/* Dedicated CSS of the animated scenes (architecture.md › Styling : « les animations
+   et scènes complexes restent en CSS dédié »). Colours come from the tokens. */
+@import "./rotating-word.css";
+@import "./hero.css";
+@import "./layered.css";
+@import "./busts.css";
+@import "./ticket.css";
+@import "./demos.css";
+@import "./track.css";
+@import "./chat.css";
+@import "./letter.css";
