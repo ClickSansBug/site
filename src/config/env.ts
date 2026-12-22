@@ -17,6 +17,13 @@ const envSchema = z.object({
     .trim()
     .optional()
     .transform((value) => (value ? value : undefined)),
+  // Set automatically by Netlify at build time ("production" only in the
+  // production context); absent locally. Never filled in by hand.
+  CONTEXT: z
+    .string()
+    .trim()
+    .optional()
+    .transform((value) => (value ? value : undefined)),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -25,6 +32,7 @@ function loadEnv(): Env {
   const source = {
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
+    CONTEXT: process.env.CONTEXT,
   };
 
   if (process.env.SKIP_ENV_VALIDATION === "1") {
@@ -32,6 +40,7 @@ function loadEnv(): Env {
       RESEND_API_KEY: source.RESEND_API_KEY ?? "",
       NEXT_PUBLIC_UMAMI_WEBSITE_ID:
         source.NEXT_PUBLIC_UMAMI_WEBSITE_ID || undefined,
+      CONTEXT: source.CONTEXT?.trim() || undefined,
     };
   }
 
