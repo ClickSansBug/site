@@ -43,7 +43,7 @@ async function main() {
   const valid = {
     nom: "Test automatique",
     ent: "Script test-actions",
-    formule: "cinq pages",
+    formule: "cinq-pages",
     projet: "Demande envoyée par scripts/test-actions.ts.\nÀ ignorer.",
     email: TEST_VISITOR_EMAIL,
     tel: "+41 00 000 00 00",

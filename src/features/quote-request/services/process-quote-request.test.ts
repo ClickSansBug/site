@@ -21,7 +21,7 @@ const form = (fields: Record<string, string>) => {
   const values = {
     nom: "Camille Dupont",
     email: "camille@example.ch",
-    formule: "une page",
+    formule: "une-page",
     jeton: String(now.getTime() - 10_000),
     ...fields,
   };
@@ -43,7 +43,7 @@ describe("processQuoteRequest", () => {
     expect(sendEmails).toHaveBeenCalledWith(
       expect.objectContaining({
         nom: "Camille Dupont",
-        formule: "une page",
+        formule: "une-page",
         ent: "",
         tel: "",
       }),

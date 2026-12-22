@@ -48,7 +48,3 @@ L'adresse du script Umami est la constante `UMAMI_SCRIPT_URL` de `src/config/ana
 
 ### Données personnelles (nLPD / RGPD)
 Aucune donnée n'est stockée par le site : les champs du formulaire sont validés par le serveur puis transmis par email (Resend), et rien n'est gardé ensuite. Les journaux du serveur ne contiennent aucune donnée personnelle (ni nom, ni email, ni téléphone, ni contenu) : seulement le type d'événement (« refus : piège », « refus : envoi trop rapide », échec d'envoi avec le code d'erreur du service). Il n'y a donc aucune fonction de suppression : une demande de suppression porte sur les emails reçus dans la boîte info@clicksansbug.ch et chez Resend (journal d'envoi), à traiter à la main.
-# site
-# site
-# site
-# site

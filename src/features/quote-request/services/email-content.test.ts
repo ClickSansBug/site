@@ -15,7 +15,7 @@ describe("notification", () => {
       {
         nom: "Camille",
         ent: "",
-        formule: "cinq pages",
+        formule: "cinq-pages",
         projet: "",
         email: "c@example.ch",
         tel: "",
@@ -46,7 +46,7 @@ describe("notification", () => {
       {
         nom: "Camille",
         ent: "Atelier",
-        formule: "une page",
+        formule: "une-page",
         projet: "Ligne 1\nLigne 2",
         email: "c@example.ch",
         tel: "021 000 00 00",
@@ -63,6 +63,30 @@ describe("notification", () => {
       ],
     });
     expect(notificationText(content)).toContain("Projet : Ligne 1\nLigne 2");
+  });
+
+  it("shows the label of each formula value, not the value itself", () => {
+    const labels = {
+      "une-page": "une page",
+      "cinq-pages": "cinq pages",
+      "une-boutique": "une boutique",
+      "je-ne-sais-pas": "je ne sais pas encore",
+    } as const;
+    for (const [formule, label] of Object.entries(labels)) {
+      const content = buildNotificationContent(
+        {
+          nom: "Camille",
+          ent: "",
+          formule: formule as keyof typeof labels,
+          projet: "",
+          email: "c@example.ch",
+          tel: "",
+          estimation: "",
+        },
+        receivedAt,
+      );
+      expect(notificationText(content)).toContain(`Formule : ${label}\n`);
+    }
   });
 });
 

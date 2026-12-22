@@ -7,7 +7,7 @@ import type { QuoteRequestInput } from "./quote-request";
 const valid: QuoteRequestInput = {
   nom: "Camille Dupont",
   ent: "boulangerie-dupont.ch",
-  formule: "cinq pages",
+  formule: "cinq-pages",
   projet: "Un site pour la boulangerie.\nAvec les horaires.",
   email: "camille@example.ch",
   tel: "+41 21 000.00.00",
@@ -45,18 +45,27 @@ describe("quoteRequestSchema — valid values", () => {
       ent: "",
       projet: "",
       tel: "",
-      formule: "je ne sais pas encore",
+      formule: "je-ne-sais-pas",
     });
   });
 
   it("accepts each allowed formula", () => {
     for (const formule of [
-      "une page",
-      "cinq pages",
-      "une boutique",
-      "je ne sais pas encore",
+      "une-page",
+      "cinq-pages",
+      "une-boutique",
+      "je-ne-sais-pas",
     ]) {
       expect(validateQuoteRequest({ ...valid, formule }).ok).toBe(true);
+    }
+  });
+
+  it("treats the displayed texts (old values) as a tampered form", () => {
+    for (const formule of ["une page", "cinq pages", "je ne sais pas encore"]) {
+      expect(validateQuoteRequest({ ...valid, formule })).toEqual({
+        ok: false,
+        tampered: true,
+      });
     }
   });
 

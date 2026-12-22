@@ -1,7 +1,7 @@
 import { SITE_URL, TEAM_INBOX } from "@/config/email";
 import { formatLongDate, formatTime } from "@/utils/format-date";
 
-import { NOT_GIVEN } from "../constants";
+import { FORMULA_LABELS, NOT_GIVEN } from "../constants";
 import type { QuoteRequestData } from "../schemas/quote-request";
 
 /** Texts of both emails (clarifications.md › Emails), shared by HTML and text versions. */
@@ -34,7 +34,7 @@ export function buildNotificationContent(
     rows: [
       { label: "Nom", value: data.nom },
       { label: "Entreprise ou activité", value: orNotGiven(data.ent) },
-      { label: "Formule", value: data.formule },
+      { label: "Formule", value: FORMULA_LABELS[data.formule] },
       { label: "Email", value: data.email, isEmail: true },
       { label: "Téléphone", value: orNotGiven(data.tel) },
       { label: "Projet", value: orNotGiven(data.projet) },

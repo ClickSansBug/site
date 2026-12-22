@@ -3,15 +3,26 @@
  * clarifications.md › Demande de devis).
  */
 
-/** Allowed `formule` values, exactly as the design sends them. */
+/**
+ * Allowed `formule` values sent by the form (clarifications.md › Réponses aux
+ * questions de backend-builder, Q1, option C).
+ */
 export const FORMULA_VALUES = [
-  "une page",
-  "cinq pages",
-  "une boutique",
-  "je ne sais pas encore",
+  "une-page",
+  "cinq-pages",
+  "une-boutique",
+  "je-ne-sais-pas",
 ] as const;
 export type QuoteFormula = (typeof FORMULA_VALUES)[number];
-export const DEFAULT_FORMULA_VALUE: QuoteFormula = "je ne sais pas encore";
+export const DEFAULT_FORMULA_VALUE: QuoteFormula = "je-ne-sais-pas";
+
+/** Text shown for each value in the notification (« Formule : … »). */
+export const FORMULA_LABELS: Record<QuoteFormula, string> = {
+  "une-page": "une page",
+  "cinq-pages": "cinq pages",
+  "une-boutique": "une boutique",
+  "je-ne-sais-pas": "je ne sais pas encore",
+};
 
 export const LIMITS = {
   nom: 100,

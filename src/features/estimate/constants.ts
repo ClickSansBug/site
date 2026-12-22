@@ -10,7 +10,7 @@ export type Formula = {
   id: FormulaId;
   /** Name printed on the ticket. */
   name: string;
-  /** Short description, also the `formule` value of the quote request form. */
+  /** Short description printed on the ticket (« Vous présenter, cinq pages »). */
   scope: "une page" | "cinq pages" | "une boutique";
   price: number;
   pages: number;
