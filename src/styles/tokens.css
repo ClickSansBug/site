@@ -73,9 +73,11 @@
 
   /* ----- Breakpoints (conditions of the export) -----
      (min-width: 1024px) → desk:   ·   (max-width: 1023px) → max-desk:
-     (max-width: 640px)  → max-narrow: */
+     (max-width: 640px)  → max-narrow:
+     (width < 1440px)    → max-wide: (pricing options on one column, FI modification 2026-12-26, 3e session, Q1) */
   --breakpoint-narrow: 641px;
   --breakpoint-desk: 1024px;
+  --breakpoint-wide: 1440px;
 
   /* ----- Focus ring (clarifications.md › Accessibilité) ----- */
   --focus-ring-width: 2px;
@@ -457,4 +459,25 @@
   --container-legal-text: 44em;
   --container-nf-title: 9em;
   --container-nf-links: 34em;
+
+  /* ----- States posed by wiring (values of design.zip; clarifications.md ›
+     Réponses aux questions de wiring, Q1) ----- */
+  /* Thanks message of the quote form: phone (pages-tel.css .f-merci) and computer (pages-ordi.css .ct .f-merci). */
+  --text-fs-thanks--line-height: 1.25;
+  --text-fs-thanks--letter-spacing: -0.02em;
+  --text-fs-thanks-desk: 40px;
+  --text-fs-thanks-desk--line-height: 1.1;
+  --text-fs-thanks-desk--letter-spacing: -0.035em;
+  /* « monte » of pages-ordi.css: thanks (0.6 s), included list (0.5 s), subscription detail (0.4 s). */
+  --animate-rise-thanks: rise-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise-included: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise-more: rise-in 0.4s ease both;
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  /* Option or subscription not available with the chosen formula (tarifs-v3.css). */
+  --disabled-stripes: repeating-linear-gradient(-45deg, transparent 0 7px, rgb(20 28 23 / 0.06) 7px 8px);
 }

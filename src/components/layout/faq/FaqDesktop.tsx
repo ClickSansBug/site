@@ -3,13 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Bust } from "@/components/ui/Bust";
+import { QuoteLink } from "@/components/ui/QuoteLink";
 import type { faqContent } from "@/config/content/faq";
 import { REDUCED_MOTION_QUERY } from "@/hooks/use-media-query";
 import { cn } from "@/utils/cn";
 
 type FaqDesktopProps = { content: typeof faqContent; arrow: string };
 
-type Bubble = { id: number; by?: keyof typeof faqContent.people; text: string; mine?: boolean };
+type Bubble = {
+  id: number;
+  by?: keyof typeof faqContent.people;
+  text: string;
+  mine?: boolean;
+};
 
 /**
  * Questions fréquentes on computer: you ask on the left, Adrien or Ralph answer
@@ -26,9 +32,13 @@ export function FaqDesktop({ content, arrow }: FaqDesktopProps) {
 
   const wait = (ms: number) =>
     new Promise<void>((resolve) =>
-      window.setTimeout(resolve, window.matchMedia(REDUCED_MOTION_QUERY).matches ? 0 : ms),
+      window.setTimeout(
+        resolve,
+        window.matchMedia(REDUCED_MOTION_QUERY).matches ? 0 : ms,
+      ),
     );
-  const add = (bubble: Omit<Bubble, "id">) => setBubbles((list) => [...list, { ...bubble, id: ++ids.current }]);
+  const add = (bubble: Omit<Bubble, "id">) =>
+    setBubbles((list) => [...list, { ...bubble, id: ++ids.current }]);
   const answer = (by: Bubble["by"], text: string, ms: number) => {
     queue.current = queue.current.then(async () => {
       setTyping(true);
@@ -69,8 +79,11 @@ export function FaqDesktop({ content, arrow }: FaqDesktopProps) {
       className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-x-(--spacing-hero-gap) pr-6 pb-6 pl-page desk:grid" // integration-allow: two columns of the design (1fr / 1.05fr)
     >
       <div className="pt-14 pb-10">
-        <h1 className="text-fs-page-title m-0 font-semibold">
-          {content.faqTitle.start} <em className="text-green-deep block font-semibold not-italic">{content.faqTitle.end}</em>
+        <h1 className="m-0 text-fs-page-title font-semibold">
+          {content.faqTitle.start}{" "}
+          <em className="block font-semibold text-green-deep not-italic">
+            {content.faqTitle.end}
+          </em>
         </h1>
         <ul className="mt-10 list-none p-0">
           {content.questions.map((q, index) => (
@@ -80,8 +93,10 @@ export function FaqDesktop({ content, arrow }: FaqDesktopProps) {
                 aria-current={current === index ? "true" : undefined}
                 onClick={() => ask(index)}
                 className={cn(
-                  "group text-fs-question border-ink/16 before:bg-green relative isolate flex w-full cursor-pointer items-center gap-4 border-0 border-b bg-transparent py-4.25 pr-10 pl-0 text-left font-semibold text-inherit before:absolute before:inset-y-0 before:-inset-x-(--spacing-fill-formula) before:-z-1 before:origin-left before:transition-transform before:duration-450 before:ease-in-out-sharp",
-                  current === index ? "before:scale-x-100" : "before:scale-x-0 hover:before:scale-x-(--fill-hint)",
+                  "group relative isolate flex w-full cursor-pointer items-center gap-4 border-0 border-b border-ink/16 bg-transparent py-4.25 pr-10 pl-0 text-left text-fs-question font-semibold text-inherit before:absolute before:-inset-x-(--spacing-fill-formula) before:inset-y-0 before:-z-1 before:origin-left before:bg-green before:transition-transform before:duration-450 before:ease-in-out-sharp",
+                  current === index
+                    ? "before:scale-x-100"
+                    : "before:scale-x-0 hover:before:scale-x-(--fill-hint)",
                 )}
               >
                 <span className="block">{q.question}</span>
@@ -134,7 +149,10 @@ export function FaqDesktop({ content, arrow }: FaqDesktopProps) {
             )}
           </div>
           <p className="fq-pied">
-            {content.chat.footer} <a href={content.chat.write.href}>{content.chat.write.label}</a>
+            {content.chat.footer}{" "}
+            <QuoteLink location="faq" href={content.chat.write.href}>
+              {content.chat.write.label}
+            </QuoteLink>
           </p>
         </div>
       </aside>

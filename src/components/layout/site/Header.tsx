@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Logo } from "@/components/ui/Logo";
+import { QuoteLink } from "@/components/ui/QuoteLink";
 import { DESKTOP_QUERY } from "@/hooks/use-media-query";
 import { useScrollEffect } from "@/hooks/use-scroll-effect";
 import { cn } from "@/utils/cn";
@@ -54,7 +55,11 @@ export function Header({
   const updateScroll = useCallback(() => {
     setStuck(window.scrollY > 4);
     const contact = document.getElementById("contact");
-    setAtContact(contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.6 : false);
+    setAtContact(
+      contact
+        ? contact.getBoundingClientRect().top < window.innerHeight * 0.6
+        : false,
+    );
   }, []);
   useScrollEffect(updateScroll);
 
@@ -94,15 +99,15 @@ export function Header({
     <>
       <a
         href={`#${mainId}`}
-        className="text-fs-header-cta bg-night text-cream rounded-button fixed top-3 left-3 z-100 -translate-y-24 px-4 py-2.75 font-semibold no-underline focus-visible:translate-y-0"
+        className="fixed top-3 left-3 z-100 -translate-y-24 rounded-button bg-night px-4 py-2.75 text-fs-header-cta font-semibold text-cream no-underline focus-visible:translate-y-0"
       >
         {skipLink}
       </a>
       <header
         ref={headerRef}
         className={cn(
-          "border-ink/10 bg-paper/94 backdrop-blur-header sticky top-0 z-50 flex h-16 items-center gap-4.5 border-b px-4.5 transition-shadow duration-300 ease-standard desk:h-18 desk:gap-0 desk:px-page",
-          solidOnDesktop && "desk:bg-paper desk:z-20",
+          "sticky top-0 z-50 flex h-16 items-center gap-4.5 border-b border-ink/10 bg-paper/94 px-4.5 backdrop-blur-header transition-shadow duration-300 ease-standard desk:h-18 desk:gap-0 desk:px-page",
+          solidOnDesktop && "desk:z-20 desk:bg-paper",
           menuOpen && "z-91",
           stuck && "shadow-header-stuck",
         )}
@@ -116,42 +121,45 @@ export function Header({
                 key={link.href}
                 href={link.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className="text-fs-nav text-ink relative block font-medium no-underline after:absolute after:inset-x-0 after:-bottom-1.25 after:h-0.5 after:origin-left after:scale-x-0 after:bg-green after:transition-transform after:duration-350 after:ease-in-out-sharp hover:after:scale-x-100 current-page:after:scale-x-100"
+                className="relative block text-fs-nav font-medium text-ink no-underline after:absolute after:inset-x-0 after:-bottom-1.25 after:h-0.5 after:origin-left after:scale-x-0 after:bg-green after:transition-transform after:duration-350 after:ease-in-out-sharp hover:after:scale-x-100 current-page:after:scale-x-100"
               >
                 {link.label}
               </a>
             );
           })}
         </nav>
+        {/* « Devis » and « Demander un devis »: Umami `clic-devis`, emplacement entete (clarifications.md › Umami). */}
         {showQuoteShort && (
-          <a
+          <QuoteLink
+            location="entete"
             href={quoteShort.href}
             className={cn(
-              "text-fs-header-phone border-brand block border-b-(length:--spacing-line) pb-0.5 font-semibold no-underline transition-opacity duration-300 ease-standard desk:hidden",
+              "block border-b-(length:--spacing-line) border-brand pb-0.5 text-fs-header-phone font-semibold no-underline transition-opacity duration-300 ease-standard desk:hidden",
               atContact && "pointer-events-none opacity-0",
             )}
           >
             {quoteShort.label}
-            <span aria-hidden="true" className="text-brand ml-1">
+            <span aria-hidden="true" className="ml-1 text-brand">
               {arrow}
             </span>
-          </a>
+          </QuoteLink>
         )}
-        <a
+        <QuoteLink
+          location="entete"
           href={quote.href}
           className={cn(
-            "group text-fs-header-cta bg-night text-cream rounded-button hover:bg-green hover:text-night hidden gap-2.5 px-4 py-2.75 font-semibold no-underline transition duration-300 ease-standard desk:inline-flex",
+            "group hidden gap-2.5 rounded-button bg-night px-4 py-2.75 text-fs-header-cta font-semibold text-cream no-underline transition duration-300 ease-standard hover:bg-green hover:text-night desk:inline-flex",
             atContact && "pointer-events-none opacity-0",
           )}
         >
           {quote.label}{" "}
           <span
             aria-hidden="true"
-            className="text-green group-hover:text-night block transition duration-300 ease-spring group-hover:translate-x-1"
+            className="block text-green transition duration-300 ease-spring group-hover:translate-x-1 group-hover:text-night"
           >
             {arrow}
           </span>
-        </a>
+        </QuoteLink>
         <button
           ref={menuButtonRef}
           type="button"
@@ -159,7 +167,7 @@ export function Header({
           aria-controls="menu-telephone"
           onClick={() => toggleMenu(!menuOpen)}
           className={cn(
-            "text-fs-header-phone flex cursor-pointer items-center gap-1.75 border-0 bg-transparent p-0 font-medium desk:hidden",
+            "flex cursor-pointer items-center gap-1.75 border-0 bg-transparent p-0 text-fs-header-phone font-medium desk:hidden",
             !showQuoteShort && "ml-auto",
           )}
         >
@@ -168,12 +176,20 @@ export function Header({
             aria-hidden="true"
             className={cn(
               "grid gap-1 not-italic before:block before:h-line before:w-4 before:bg-current before:transition-all before:duration-300 before:ease-standard after:ml-auto after:block after:h-line after:w-2.5 after:bg-current after:transition-all after:duration-300 after:ease-standard",
-              menuOpen && "before:translate-y-(--spacing-burger) before:rotate-45 after:w-4 after:-translate-y-(--spacing-burger) after:-rotate-45",
+              menuOpen &&
+                "before:translate-y-(--spacing-burger) before:rotate-45 after:w-4 after:-translate-y-(--spacing-burger) after:-rotate-45",
             )}
           />
         </button>
       </header>
-      <PhoneMenu id="menu-telephone" open={menuOpen} content={menu} arrow={arrow} pathname={pathname} onNavigate={() => toggleMenu(false)} />
+      <PhoneMenu
+        id="menu-telephone"
+        open={menuOpen}
+        content={menu}
+        arrow={arrow}
+        pathname={pathname}
+        onNavigate={() => toggleMenu(false)}
+      />
     </>
   );
 }

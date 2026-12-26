@@ -85,7 +85,8 @@ export const closingPanel = {
   },
 };
 
-export const mainId = "contenu";
+/** Target of « Aller au contenu » on every page; distinct from the design anchors such as #contenu (FI modification 2026-12-26, 3e session, Q2). */
+export const mainId = "contenu-principal";
 
 export const footer = {
   nav: [pricingLink, examplesLink, howItWorksLink, faqLink, contactLink],

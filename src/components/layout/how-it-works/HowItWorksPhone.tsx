@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { QuoteLink } from "@/components/ui/QuoteLink";
 import type { howItWorksContent } from "@/config/content/how-it-works";
 import { cn } from "@/utils/cn";
 
-type HowItWorksPhoneProps = { content: typeof howItWorksContent; arrow: string };
+type HowItWorksPhoneProps = {
+  content: typeof howItWorksContent;
+  arrow: string;
+};
 
 /**
  * « Comment ça marche » on phone: each step lights up when it reaches the
@@ -13,7 +17,9 @@ type HowItWorksPhoneProps = { content: typeof howItWorksContent; arrow: string }
  */
 export function HowItWorksPhone({ content, arrow }: HowItWorksPhoneProps) {
   const listRef = useRef<HTMLOListElement>(null);
-  const [seen, setSeen] = useState<boolean[]>(() => content.steps.map(() => false));
+  const [seen, setSeen] = useState<boolean[]>(() =>
+    content.steps.map(() => false),
+  );
 
   useEffect(() => {
     const list = listRef.current;
@@ -32,7 +38,10 @@ export function HowItWorksPhone({ content, arrow }: HowItWorksPhoneProps) {
     const follow = () => {
       const r = list.getBoundingClientRect();
       const y = window.innerHeight * 0.6 - r.top - 10;
-      list.style.setProperty("--p", `${Math.max(0, Math.min(r.height - 20, y))}px`);
+      list.style.setProperty(
+        "--p",
+        `${Math.max(0, Math.min(r.height - 20, y))}px`,
+      );
     };
     window.addEventListener("scroll", follow, { passive: true });
     window.addEventListener("resize", follow);
@@ -47,11 +56,13 @@ export function HowItWorksPhone({ content, arrow }: HowItWorksPhoneProps) {
   const { liveWindow } = content;
   return (
     <section className="px-4.5 pt-11 pb-12 desk:hidden">
-      <h1 className="text-fs-phone-title tracking-title m-0 font-bold">
+      <h1 className="m-0 text-fs-phone-title font-bold tracking-title">
         {content.howItWorksTitle.start}{" "}
-        <em className="text-green-deep block font-bold not-italic">{content.howItWorksTitle.end}</em>
+        <em className="block font-bold text-green-deep not-italic">
+          {content.howItWorksTitle.end}
+        </em>
       </h1>
-      <p className="text-fs-phone-intro mt-4">{content.howItWorksIntro}</p>
+      <p className="mt-4 text-fs-phone-intro">{content.howItWorksIntro}</p>
       <div className="prt" data-surface="dark">
         <ol ref={listRef} className="prt-l">
           {content.steps.map((step, index) => (
@@ -90,15 +101,20 @@ export function HowItWorksPhone({ content, arrow }: HowItWorksPhoneProps) {
             </li>
           ))}
         </ol>
-        <a
+        {/* Umami `clic-devis` (clarifications.md › Umami). */}
+        <QuoteLink
+          location="comment-ca-marche"
           href={content.phoneQuote.href}
-          className="text-fs-closing-button-phone bg-green text-night rounded-button group mt-6.5 flex items-center justify-between px-5 py-4.5 font-semibold no-underline"
+          className="group mt-6.5 flex items-center justify-between rounded-button bg-green px-5 py-4.5 text-fs-closing-button-phone font-semibold text-night no-underline"
         >
           {content.phoneQuote.label}{" "}
-          <span aria-hidden="true" className="block transition-transform duration-300 ease-spring group-active:translate-x-1.5">
+          <span
+            aria-hidden="true"
+            className="block transition-transform duration-300 ease-spring group-active:translate-x-1.5"
+          >
             {arrow}
           </span>
-        </a>
+        </QuoteLink>
       </div>
     </section>
   );
