@@ -46,6 +46,7 @@ export function ClosingPanel({ content, words, footer, arrow, variant, phone }: 
       screenReaderWord={words.screenReaderWord}
       intervalMs={words.intervalMs}
       swapDelayMs={words.swapDelayMs}
+      drop={!home}
       className="text-green"
     />
   );

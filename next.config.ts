@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
   // Demos in public/demos/ use relative paths and must be served at /demos/{id}/
   // (with a trailing slash). Trailing slashes are therefore handled manually below.
   skipTrailingSlashRedirect: true,
+  // Without these two options, `next dev` writes AGENTS.md at the project root,
+  // which the project structure forbids (project-init structure.md, rule 9).
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

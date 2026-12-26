@@ -12,7 +12,7 @@ const centerOn = (id: string): boolean => {
 /**
  * Brings the element named by `#hash` to the vertical center of the screen
  * instead of the top: at arrival on `#id`, and for in-page links to one of `ids`
- * (clarifications.md, FI modification 2026-12-23, request 5).
+ * (clarifications.md, FI modification 2026-12-26, request 5).
  */
 export function useCenterOnHash(ids: readonly string[]): void {
   useEffect(() => {

@@ -24,7 +24,7 @@ const pricingLink: NavLink = { label: "Tarifs", href: routes.pricing };
 const examplesLink: NavLink = { label: "Exemples", href: routes.examples };
 const howItWorksLink: NavLink = { label: "Comment ça marche", href: routes.howItWorks };
 const faqLink: NavLink = { label: "Questions fréquentes", href: routes.faq };
-/** Header only (computer menu and phone menu): "FAQ" (clarifications.md, FI modification 2026-12-23, request 6). */
+/** Header only (computer menu and phone menu): "FAQ" (clarifications.md, FI modification 2026-12-26, request 6). */
 const faqHeaderLink: NavLink = { label: "FAQ", href: routes.faq };
 const contactLink: NavLink = { label: "Contact", href: routes.contact };
 

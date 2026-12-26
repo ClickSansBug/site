@@ -2,6 +2,10 @@
    scrolls down (pages-ordi.css, processus-v2.css, processus-v3.css, pages-ordi.js). */
 .pr-piste { position: relative; margin: 0 24px 24px; }
 .pr-colle { position: sticky; top: 84px; height: calc(100vh - 108px); min-height: 560px; overflow: hidden; border-radius: 26px; background: var(--color-night); color: var(--color-cream); }
+/* Fade of 80px on the left edge of the black panel: what leaves the panel fades out instead of
+   being cut. Shown only once the line has moved (--fade, track-engine.ts), so the rest state
+   is the design's (clarifications.md, FI modification 2026-12-26, Q1). */
+.pr-colle::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 80px; background: linear-gradient(to right, var(--color-night), rgb(from var(--color-night) r g b / 0)); opacity: var(--fade, 0); pointer-events: none; }
 .pr-rail { position: absolute; left: 0; top: 50%; height: 520px; margin-top: -310px; will-change: transform; }
 .pr-rail svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .pr-rail .base path { fill: none; stroke: rgb(from var(--color-cream) r g b / 0.18); stroke-width: 2.5; }
@@ -19,7 +23,7 @@
 .pr-st .tx { position: absolute; left: 0; top: 40px; width: 340px; }
 .pr-st h2 { font-size: 27px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
 .pr-st p { margin-top: 12px; font-size: 16.5px; line-height: 1.5; }
-.pr-op { position: absolute; width: 340px; font-size: 17px; font-weight: 600; line-height: 1.35; } /* 340px: later rule of pages-ordi.css */
+.pr-op { position: absolute; width: 320px; font-size: 17px; font-weight: 600; line-height: 1.35; } /* 320px instead of the 340px of pages-ordi.css: 10px clear of step 4 in every browser (clarifications.md, FI modification 2026-12-26, 2nd session Q1) */
 .pr-op small { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--color-green); }
 .pr-fen { display: flex; align-items: center; margin-top: 18px; width: 340px; border-radius: 10px; overflow: hidden; background: var(--color-cream); color: var(--color-night); box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.9); transform: translateY(16px) scale(0.96); opacity: 0; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s; }
 .pr-st.vu .pr-fen { transform: none; opacity: 1; }
@@ -30,7 +34,7 @@
 .pr-fen-c { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 4px; font-size: 14.5px; font-weight: 600; }
 .pr-fen-c i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-green); animation: pr-pulse 1.6s ease-in-out infinite; }
 @keyframes pr-pulse { 50% { box-shadow: 0 0 0 7px rgb(from var(--color-green) r g b / 0.25); } }
-.pr-avance { position: absolute; left: clamp(30px, 3vw, 48px); right: clamp(30px, 3vw, 48px); bottom: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
+.pr-avance { position: absolute; z-index: 2; left: clamp(30px, 3vw, 48px); right: clamp(30px, 3vw, 48px); bottom: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
 .pr-avance .barre { flex: 1; height: 2px; margin: 0 20px; background: rgb(from var(--color-cream) r g b / 0.16); }
 .pr-avance .barre i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--color-green); }
 .pr-avance .pr-suite { transition: opacity 0.3s; }

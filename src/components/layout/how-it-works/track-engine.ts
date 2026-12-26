@@ -52,6 +52,8 @@ export function startTrack(track: HTMLElement, stepTemplate: string): () => void
     // At the sixth step, the link to the quote replaces « Faites défiler ».
     sticky.classList.toggle("au-bout", step === 6);
     sticky.style.setProperty("--p", p.toFixed(3));
+    // Left-edge fade, faded in over the first 80px of travel (clarifications.md, FI modification 2026-12-26, Q1).
+    sticky.style.setProperty("--fade", Math.min(1, tx / 80).toFixed(3));
   };
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
