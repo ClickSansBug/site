@@ -2,11 +2,11 @@
 
 import { Fragment, useEffect, useRef } from "react";
 
-import type * as howItWorks from "@/config/content/how-it-works";
+import type { howItWorksContent } from "@/config/content/how-it-works";
 
 import { startTrack } from "./track-engine";
 
-type HowItWorksDesktopProps = { content: typeof howItWorks; arrow: string };
+type HowItWorksDesktopProps = { content: typeof howItWorksContent; arrow: string };
 
 /** « Comment ça marche » on computer: the six steps on a line that moves sideways (scene CSS: track.css). */
 export function HowItWorksDesktop({ content, arrow }: HowItWorksDesktopProps) {

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import type * as legal from "@/config/content/legal";
+import type { legalContent } from "@/config/content/legal";
 
-type LegalNoticeProps = { content: typeof legal };
+type LegalNoticeProps = { content: typeof legalContent };
 
 const link = "font-semibold text-inherit underline decoration-green decoration-2 underline-offset-4 max-desk:wrap-anywhere";
 

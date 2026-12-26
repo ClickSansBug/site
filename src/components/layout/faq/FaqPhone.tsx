@@ -1,9 +1,9 @@
 "use client";
 
 import { LightAccordion } from "@/components/ui/LightAccordion";
-import type * as faq from "@/config/content/faq";
+import type { faqContent } from "@/config/content/faq";
 
-type FaqPhoneProps = { content: typeof faq };
+type FaqPhoneProps = { content: typeof faqContent };
 
 /** Questions fréquentes on phone: the answer arrives as a bubble under the question (finitions-tel-v3.css). */
 export function FaqPhone({ content }: FaqPhoneProps) {

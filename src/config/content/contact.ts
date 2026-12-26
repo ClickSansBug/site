@@ -84,3 +84,17 @@ export const noScript = {
   email: { label: contactEmail, href: `mailto:${contactEmail}` },
   end: ".",
 };
+
+/** All the content of the page as one plain object, passed to its (client) components. */
+export const contactContent = {
+  contactIntro,
+  privacyNote,
+  formulaChoices,
+  defaultFormula,
+  letter,
+  phoneForm,
+  estimateCoupon,
+  sentMessage,
+  sending,
+  noScript,
+};

@@ -109,3 +109,17 @@ export const examplesPhoneClosing = { start: "Le prochain,", end: "c'est le vôt
 
 /** Captions of the phone frame while the demo loads. */
 export const phoneFrameLoading = "Le site en direct";
+
+/** All the content of the page as one plain object, passed to its (client) components. */
+export const examplesContent = {
+  examplesTitle,
+  examplesIntro,
+  namesLabel,
+  tabsMore,
+  scrollHint,
+  fontSample,
+  factLabels,
+  projects,
+  examplesPhoneClosing,
+  phoneFrameLoading,
+};

@@ -1,6 +1,6 @@
 import { OpeningPanel } from "@/components/ui/OpeningPanel";
 import { RotatingWord } from "@/components/ui/RotatingWord";
-import type * as contact from "@/config/content/contact";
+import type { contactContent } from "@/config/content/contact";
 
 import type { ClosingPanelContent, RotatingWordsContent } from "../site/ClosingPanel";
 import { SiteFooter, type SiteFooterContent } from "../site/SiteFooter";
@@ -8,7 +8,7 @@ import { LetterForm } from "./LetterForm";
 import { PhoneQuoteForm } from "./PhoneQuoteForm";
 
 type ContactPanelProps = {
-  content: typeof contact;
+  content: typeof contactContent;
   title: ClosingPanelContent;
   words: RotatingWordsContent;
   footer: SiteFooterContent;

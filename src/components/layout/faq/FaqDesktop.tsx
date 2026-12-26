@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Bust } from "@/components/ui/Bust";
-import type * as faq from "@/config/content/faq";
+import type { faqContent } from "@/config/content/faq";
 import { REDUCED_MOTION_QUERY } from "@/hooks/use-media-query";
 import { cn } from "@/utils/cn";
 
-type FaqDesktopProps = { content: typeof faq; arrow: string };
+type FaqDesktopProps = { content: typeof faqContent; arrow: string };
 
-type Bubble = { id: number; by?: keyof typeof faq.people; text: string; mine?: boolean };
+type Bubble = { id: number; by?: keyof typeof faqContent.people; text: string; mine?: boolean };
 
 /**
  * Questions fréquentes on computer: you ask on the left, Adrien or Ralph answer
@@ -39,7 +39,11 @@ export function FaqDesktop({ content, arrow }: FaqDesktopProps) {
     });
   };
 
+  // The greeting is queued once only, even when React runs the effect twice (Strict Mode, dev).
+  const greeted = useRef(false);
   useEffect(() => {
+    if (greeted.current) return;
+    greeted.current = true;
     answer(content.chat.greeting.by, content.chat.greeting.text, 900);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- greeting once, at arrival
   }, []);

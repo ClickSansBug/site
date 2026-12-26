@@ -24,6 +24,8 @@ const pricingLink: NavLink = { label: "Tarifs", href: routes.pricing };
 const examplesLink: NavLink = { label: "Exemples", href: routes.examples };
 const howItWorksLink: NavLink = { label: "Comment ça marche", href: routes.howItWorks };
 const faqLink: NavLink = { label: "Questions fréquentes", href: routes.faq };
+/** Header only (computer menu and phone menu): "FAQ" (clarifications.md, FI modification 2026-12-23, request 6). */
+const faqHeaderLink: NavLink = { label: "FAQ", href: routes.faq };
 const contactLink: NavLink = { label: "Contact", href: routes.contact };
 
 /** The logo text: CLICK, SANS (accent), BUG. */
@@ -35,7 +37,7 @@ export const logo = {
 export const arrow = "→";
 
 export const header = {
-  nav: [pricingLink, examplesLink, howItWorksLink, faqLink],
+  nav: [pricingLink, examplesLink, howItWorksLink, faqHeaderLink],
   quote: { label: "Demander un devis", href: routes.contact },
   quoteShort: { label: "Devis", href: routes.contact },
   skipLink: "Aller au contenu",
@@ -49,7 +51,7 @@ export const phoneMenu = {
   open: "Menu",
   close: "Fermer",
   label: "Menu",
-  links: [pricingLink, examplesLink, howItWorksLink, faqLink, contactLink],
+  links: [pricingLink, examplesLink, howItWorksLink, faqHeaderLink, contactLink],
   team: "Adrien et Ralph, canton de Vaud",
   email: { label: contactEmail, href: `mailto:${contactEmail}` },
 };

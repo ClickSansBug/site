@@ -180,6 +180,7 @@
 }
 .notif .notif-disc { fill: var(--color-green); }
 .notif .notif-tick { fill: none; stroke: var(--color-night); }
-@media (max-width: 1023px) {
-  .o-scene .ordi-ecran { overflow: hidden; }
-}
+/* The screen clips its content at every width (design: below 1024 px only), so the
+   exploded sheets of the opening stay inside the Mac screen
+   (clarifications.md, FI modification 2026-12-23, request 2). */
+.o-scene .ordi-ecran { overflow: hidden; }

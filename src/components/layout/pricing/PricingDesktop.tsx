@@ -1,9 +1,9 @@
-import type * as pricing from "@/config/content/pricing";
+import type { pricingContent } from "@/config/content/pricing";
 import { cn } from "@/utils/cn";
 
 import { Ticket } from "./Ticket";
 
-type PricingContent = typeof pricing;
+type PricingContent = typeof pricingContent;
 
 type PricingDesktopProps = { content: PricingContent; arrow: string; today: string };
 

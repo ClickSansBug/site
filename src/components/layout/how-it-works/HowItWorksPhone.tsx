@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type * as howItWorks from "@/config/content/how-it-works";
+import type { howItWorksContent } from "@/config/content/how-it-works";
 import { cn } from "@/utils/cn";
 
-type HowItWorksPhoneProps = { content: typeof howItWorks; arrow: string };
+type HowItWorksPhoneProps = { content: typeof howItWorksContent; arrow: string };
 
 /**
  * « Comment ça marche » on phone: each step lights up when it reaches the

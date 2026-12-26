@@ -253,3 +253,33 @@ export const ticket = {
   cta: { label: "Demander ce devis", href: `${routes.contact}?depuis=ticket` },
   note: "Ceci est une estimation, le prix peut encore varier. Le nom de domaine et l'hébergement, par exemple, s'ajoutent et sont précisés dans le devis.",
 };
+
+/** All the content of the page as one plain object, passed to its (client) components. */
+export const pricingContent = {
+  pricingTitle,
+  pricingIntro,
+  pricingFrom,
+  formulas,
+  initialFormula,
+  formulasLabel,
+  formulaNote,
+  guarantee,
+  optionsTitle,
+  options,
+  extraPages,
+  optionsOutside,
+  optionsPhone,
+  maintenanceId,
+  maintenanceTitle,
+  maintenanceIntro,
+  subscriptionsLabel,
+  perMonth,
+  subscriptions,
+  initialSubscription,
+  yearOffer,
+  conditions,
+  conditionsPhone,
+  rules,
+  rulesTitle,
+  ticket,
+};

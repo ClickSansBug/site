@@ -1,9 +1,10 @@
-import type * as examples from "@/config/content/examples";
+import type { examplesContent } from "@/config/content/examples";
 import { cn } from "@/utils/cn";
 
+import { CenterOnHash } from "./CenterOnHash";
 import { DemoFrame } from "./DemoFrame";
 
-type ExamplesDesktopProps = { content: typeof examples };
+type ExamplesDesktopProps = { content: typeof examplesContent };
 
 /**
  * Examples page on computer (exemples/index.html, layout A and header C): the
@@ -13,6 +14,7 @@ type ExamplesDesktopProps = { content: typeof examples };
 export function ExamplesDesktop({ content }: ExamplesDesktopProps) {
   return (
     <div className="text-night hidden px-page pb-30 desk:block">
+      <CenterOnHash ids={content.projects.map((project) => project.id)} />
       <div className="py-16">
         <h1 className="text-fs-page-title m-0 font-semibold">
           {content.examplesTitle.start}{" "}

@@ -3,18 +3,18 @@ import { FaqPhone } from "@/components/layout/faq/FaqPhone";
 import { ClosingPanel } from "@/components/layout/site/ClosingPanel";
 import { SiteHeader } from "@/components/layout/site/SiteHeader";
 import { StructuredData } from "@/components/ui/StructuredData";
-import * as faq from "@/config/content/faq";
+import { faqContent, faqMetadata } from "@/config/content/faq";
 import { arrow, closingPanel, footerContent, mainId, rotatingWords, routes } from "@/config/content/site";
 
-export const metadata = faq.faqMetadata;
+export const metadata = faqMetadata;
 
 export default function FaqPage() {
   return (
     <>
       <SiteHeader current={routes.faq} />
       <main id={mainId}>
-        <FaqDesktop content={faq} arrow={arrow} />
-        <FaqPhone content={faq} />
+        <FaqDesktop content={faqContent} arrow={arrow} />
+        <FaqPhone content={faqContent} />
       </main>
       <ClosingPanel
         content={closingPanel}
@@ -22,9 +22,9 @@ export default function FaqPage() {
         footer={footerContent}
         arrow={arrow}
         variant="inner"
-        phone={faq.faqPhoneClosing}
+        phone={faqContent.faqPhoneClosing}
       />
-      <StructuredData data={faq.faqStructuredData} />
+      <StructuredData data={faqContent.faqStructuredData} />
     </>
   );
 }

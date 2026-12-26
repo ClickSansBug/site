@@ -91,3 +91,13 @@ export const faqStructuredData = {
     acceptedAnswer: { "@type": "Answer", text: q.answer },
   })),
 };
+
+/** All the content of the page as one plain object, passed to its (client) components. */
+export const faqContent = {
+  faqTitle,
+  people,
+  questions,
+  chat,
+  faqPhoneClosing,
+  faqStructuredData,
+};

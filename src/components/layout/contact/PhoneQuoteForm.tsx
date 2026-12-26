@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type * as contact from "@/config/content/contact";
+import type { contactContent } from "@/config/content/contact";
 import { cn } from "@/utils/cn";
 
-type PhoneQuoteFormProps = { content: typeof contact; arrow: string };
+type PhoneQuoteFormProps = { content: typeof contactContent; arrow: string };
 
 /**
  * The quote form of the contact page on phone (tel/contact/index.html). Markup

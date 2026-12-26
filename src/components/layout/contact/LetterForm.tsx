@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type * as contact from "@/config/content/contact";
+import type { contactContent } from "@/config/content/contact";
 
-type LetterFormProps = { content: typeof contact; arrow: string };
+type LetterFormProps = { content: typeof contactContent; arrow: string };
 
 type Blank = { field: string; caption: string; label: string; size: number; autoComplete: string };
 

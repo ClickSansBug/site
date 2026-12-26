@@ -190,3 +190,13 @@ export const legalSections: { id: string; number: string; title: string; blocks:
 ];
 
 export const legalDate = "Dernière mise à jour : 17 décembre 2026";
+
+/** All the content of the page as one plain object, passed to its (client) components. */
+export const legalContent = {
+  legalTitle,
+  legalIntro,
+  summaryLabel,
+  publisherCard,
+  legalSections,
+  legalDate,
+};

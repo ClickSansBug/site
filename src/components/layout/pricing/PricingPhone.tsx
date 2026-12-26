@@ -5,11 +5,11 @@ import { useRef } from "react";
 import { LightAccordion } from "@/components/ui/LightAccordion";
 import { OpeningPanel } from "@/components/ui/OpeningPanel";
 import { PriceAccordion } from "@/components/ui/PriceAccordion";
-import type * as pricing from "@/config/content/pricing";
+import type { pricingContent } from "@/config/content/pricing";
 import { useHashScroll } from "@/hooks/use-hash-scroll";
 import { cn } from "@/utils/cn";
 
-type PricingPhoneProps = { content: typeof pricing };
+type PricingPhoneProps = { content: typeof pricingContent };
 
 const includedList = (items: string[], className?: string) => (
   <span className={cn("block", className)}>
@@ -113,10 +113,10 @@ export function PricingPhone({ content }: PricingPhoneProps) {
           {content.optionsPhone.map((option) => (
             <p
               key={option.name}
-              className="text-fs-option-phone border-ink/14 m-0 flex items-baseline justify-between gap-4 border-t py-3.25 last:border-b"
+              className="text-fs-option-phone border-ink/14 m-0 grid grid-cols-[1fr_auto] items-baseline gap-4 border-t py-3.25 last:border-b" // integration-allow: price keeps its full width like the design's nowrap, and wraps only when it no longer fits (clarifications.md, FI 3rd session Q1)
             >
               {option.name}
-              <b className="font-semibold whitespace-nowrap">{option.price}</b>
+              <b className="font-semibold">{option.price}</b>
             </p>
           ))}
         </div>

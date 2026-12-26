@@ -62,3 +62,15 @@ export const trackProgress = {
 };
 
 export const phoneQuote = { label: "Demander un devis", href: routes.contact };
+
+/** All the content of the page as one plain object, passed to its (client) components. */
+export const howItWorksContent = {
+  howItWorksTitle,
+  howItWorksIntro,
+  steps,
+  pathsX,
+  paths,
+  liveWindow,
+  trackProgress,
+  phoneQuote,
+};

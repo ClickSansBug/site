@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
 
-import type * as examples from "@/config/content/examples";
+import type { examplesContent } from "@/config/content/examples";
 import { cn } from "@/utils/cn";
 
 import { DemoFrame } from "./DemoFrame";
 
-type ExamplesPhoneProps = { content: typeof examples };
+type ExamplesPhoneProps = { content: typeof examplesContent };
 
 /**
  * Examples page on phone (tel/exemples/index.html): one tab per site, the real
@@ -158,6 +158,7 @@ export function ExamplesPhone({ content }: ExamplesPhoneProps) {
             width={585}
             height={1266}
             unoptimized
+            loading="eager"
             className="absolute inset-0 block size-full object-cover object-top"
           />
           <DemoFrame
