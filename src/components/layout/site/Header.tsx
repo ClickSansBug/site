@@ -12,7 +12,7 @@ import { PhoneMenu, type PhoneMenuContent } from "./PhoneMenu";
 
 type Link = { label: string; href: string };
 
-export type HeaderProps = {
+type HeaderProps = {
   logo: { parts: readonly [string, string, string]; href: string };
   nav: Link[];
   quote: Link;

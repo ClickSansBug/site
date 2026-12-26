@@ -6,7 +6,7 @@
 // change the colour. With reduced motion, the finished site of the first trade
 // stays on screen (clarifications.md, FI 2nd session Q1).
 
-export type HeroSite = {
+type HeroSite = {
   name: string;
   /** Address segment: votre-<url>.ch */
   url: string;

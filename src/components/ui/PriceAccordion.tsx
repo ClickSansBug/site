@@ -1,10 +1,13 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 
+import { ChevronIcon } from "@/components/ui/ChevronIcon";
+import { OfferPrice } from "@/components/ui/OfferPrice";
+import { useSeenOnce } from "@/hooks/use-seen-once";
 import { cn } from "@/utils/cn";
 
-export type PriceRowContent = { id: string; price: string; name: string; scope: string };
+type PriceRowContent = { id: string; price: string; name: string; scope: string };
 
 type PriceAccordionProps<T extends PriceRowContent> = {
   rows: T[];
@@ -16,8 +19,6 @@ type PriceAccordionProps<T extends PriceRowContent> = {
   className?: string;
 };
 
-const priceDelays = ["delay-0", "delay-140", "delay-280"];
-
 /**
  * The three prices in very large type, in a black panel (phone): one row opens
  * on touch and fills with green; the figures rise when they reach the screen
@@ -25,24 +26,8 @@ const priceDelays = ["delay-0", "delay-140", "delay-280"];
  */
 export function PriceAccordion<T extends PriceRowContent>({ rows, from, initialOpen, renderBody, className }: PriceAccordionProps<T>) {
   const [open, setOpen] = useState<string | null>(initialOpen);
-  const [seen, setSeen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries, o) => {
-        if (entries[0]?.isIntersecting) {
-          setSeen(true);
-          o.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const seen = useSeenOnce(ref, 0.3);
 
   return (
     <div ref={ref} className={cn("mt-5", className)}>
@@ -62,25 +47,7 @@ export function PriceAccordion<T extends PriceRowContent>({ rows, from, initialO
             )}
           >
             <span className="flex items-end justify-between gap-3">
-              <span className="text-fs-offer-price block overflow-hidden font-semibold tabular-nums">
-                <span
-                  className={cn(
-                    "inline-block transition-transform duration-800 ease-out-snap",
-                    priceDelays[index],
-                    !seen && "translate-y-full",
-                  )}
-                >
-                  <small
-                    className={cn(
-                      "text-fs-offer-from mb-1 block font-medium tracking-normal transition-colors duration-400",
-                      isOn ? "text-night" : "text-white/50",
-                    )}
-                  >
-                    {from}
-                  </small>
-                  {row.price}
-                </span>
-              </span>
+              <OfferPrice price={row.price} from={from} index={index} seen={seen} isOn={isOn} offClassName="text-white/50" />
               <span className="text-fs-offer-name-phone mr-5.5 block pb-1.5 text-right font-semibold whitespace-nowrap">
                 {row.name}
                 <small
@@ -108,9 +75,7 @@ export function PriceAccordion<T extends PriceRowContent>({ rows, from, initialO
                 isOn ? "bg-night rotate-180 text-white" : "text-offer-toggle shadow-offer-toggle",
               )}
             >
-              <svg viewBox="0 0 10 10" className="size-2.5">
-                <path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
+              <ChevronIcon />
             </span>
           </button>
         );

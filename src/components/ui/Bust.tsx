@@ -48,7 +48,7 @@ const BUSTS = {
   },
 } as const;
 
-export type BustId = keyof typeof BUSTS;
+type BustId = keyof typeof BUSTS;
 
 export function Bust({ who, className }: { who: BustId; className?: string }) {
   const b = BUSTS[who];

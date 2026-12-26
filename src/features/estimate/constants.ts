@@ -60,7 +60,7 @@ export const OPTION_IDS = [
 ] as const;
 export type OptionId = (typeof OPTION_IDS)[number];
 
-export type Option = {
+type Option = {
   id: OptionId;
   /** Name printed on the ticket (page and writing options get a computed name). */
   name: string;

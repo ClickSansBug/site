@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { OpeningPanel } from "@/components/ui/OpeningPanel";
 import { QuoteLink } from "@/components/ui/QuoteLink";
@@ -23,6 +25,20 @@ export type RotatingWordsContent = {
   intervalMs: number;
   swapDelayMs: number;
 };
+
+const columnText = "m-0 max-w-closing-text self-end text-fs-closing-text text-cream";
+const directLink =
+  "flex items-center gap-2.5 text-fs-closing-link font-semibold text-cream underline decoration-green decoration-2 underline-offset-5 hover:text-green";
+
+/** One of the three columns under the title, on computer. */
+function ClosingColumn({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="hidden flex-col items-start gap-3.5 border-t-(length:--spacing-line) border-cream/28 pt-5.5 desk:flex">
+      <p className="m-0 text-fs-closing-col-title font-bold text-cream">{title}</p>
+      {children}
+    </div>
+  );
+}
 
 type ClosingPanelProps = {
   content: ClosingPanelContent;
@@ -163,13 +179,8 @@ export function ClosingPanel({
         )}
 
         {/* Computer: three columns under the title */}
-        <div className="hidden flex-col items-start gap-3.5 border-t-(length:--spacing-line) border-cream/28 pt-5.5 desk:flex">
-          <p className="m-0 text-fs-closing-col-title font-bold text-cream">
-            {content.form.title}
-          </p>
-          <p className="m-0 max-w-closing-text self-end text-fs-closing-text text-cream">
-            {content.form.text}
-          </p>
+        <ClosingColumn title={content.form.title}>
+          <p className={columnText}>{content.form.text}</p>
           <QuoteLink
             location="bloc-fin"
             href={content.form.button.href}
@@ -183,34 +194,26 @@ export function ClosingPanel({
               {arrow}
             </span>
           </QuoteLink>
-        </div>
-        <div className="hidden flex-col items-start gap-3.5 border-t-(length:--spacing-line) border-cream/28 pt-5.5 desk:flex">
-          <p className="m-0 text-fs-closing-col-title font-bold text-cream">
-            {content.direct.title}
-          </p>
+        </ClosingColumn>
+        <ClosingColumn title={content.direct.title}>
           <a
             href={content.direct.email.href}
-            className="flex items-center gap-2.5 text-fs-closing-link font-semibold text-cream underline decoration-green decoration-2 underline-offset-5 hover:text-green"
+            className={directLink}
           >
             {content.direct.email.label}
           </a>
           <a
             href={content.direct.instagram.href}
             {...external}
-            className="flex items-center gap-2.5 text-fs-closing-link font-semibold text-cream underline decoration-green decoration-2 underline-offset-5 hover:text-green"
+            className={directLink}
           >
             <InstagramIcon className="size-5.5" />
             {content.direct.instagram.label}
           </a>
-        </div>
-        <div className="hidden flex-col items-start gap-3.5 border-t-(length:--spacing-line) border-cream/28 pt-5.5 desk:flex">
-          <p className="m-0 text-fs-closing-col-title font-bold text-cream">
-            {content.noSurprise.title}
-          </p>
-          <p className="m-0 max-w-closing-text self-end text-fs-closing-text text-cream">
-            {content.noSurprise.text}
-          </p>
-        </div>
+        </ClosingColumn>
+        <ClosingColumn title={content.noSurprise.title}>
+          <p className={columnText}>{content.noSurprise.text}</p>
+        </ClosingColumn>
 
         <SiteFooter content={footer} phoneVariant={home ? "home" : "inner"} />
       </OpeningPanel>

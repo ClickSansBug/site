@@ -26,7 +26,7 @@ const envSchema = z.object({
     .transform((value) => (value ? value : undefined)),
 });
 
-export type Env = z.infer<typeof envSchema>;
+type Env = z.infer<typeof envSchema>;
 
 function loadEnv(): Env {
   const source = {

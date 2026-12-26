@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
+import { OfferPrice } from "@/components/ui/OfferPrice";
 import { OpeningPanel } from "@/components/ui/OpeningPanel";
 import { PriceAccordion } from "@/components/ui/PriceAccordion";
 import type { homeOffers } from "@/config/content/home";
+import { useSeenOnce } from "@/hooks/use-seen-once";
 import { cn } from "@/utils/cn";
 
 type OffersProps = { content: typeof homeOffers; arrow: string };
-
-const priceDelays = ["delay-0", "delay-140", "delay-280"];
 
 /**
  * « Quel site vous faut-il ? »: the three prices in a black panel.
@@ -18,57 +18,17 @@ const priceDelays = ["delay-0", "delay-140", "delay-280"];
  */
 export function Offers({ content, arrow }: OffersProps) {
   const [hovered, setHovered] = useState(content.openRow);
-  const [seen, setSeen] = useState(false);
   const pricesRef = useRef<HTMLDivElement>(null);
-
   // The figures rise when the prices reach the screen.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries, o) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setSeen(true);
-          o.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    if (pricesRef.current) observer.observe(pricesRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const seen = useSeenOnce(pricesRef, 0.3);
 
-  const price = (row: (typeof content.rows)[number], index: number, isOn: boolean, phone: boolean) => (
-    <span className="text-fs-offer-price block overflow-hidden font-semibold tabular-nums">
-      <span
-        className={cn(
-          "inline-block transition-transform duration-800 ease-out-snap",
-          priceDelays[index],
-          !seen && "translate-y-full",
-        )}
-      >
-        <small
-          className={cn(
-            "text-fs-offer-from mb-1 block font-medium tracking-normal transition-colors duration-400",
-            isOn ? "text-night" : phone ? "text-white/50" : "text-cream",
-          )}
-        >
-          {content.from}
-        </small>
-        {row.price}
-      </span>
-    </span>
-  );
-  const name = (row: (typeof content.rows)[number], isOn: boolean, phone: boolean) => (
-    <span
-      className={cn(
-        "block pb-1.5 text-right font-semibold whitespace-nowrap",
-        phone ? "text-fs-offer-name-phone mr-5.5" : "text-fs-offer-name",
-      )}
-    >
+  const name = (row: (typeof content.rows)[number], isOn: boolean) => (
+    <span className="block pb-1.5 text-right font-semibold whitespace-nowrap text-fs-offer-name">
       {row.name}
       <small
         className={cn(
           "text-fs-offer-scope block font-regular transition-colors duration-400",
-          isOn ? "text-night" : phone ? "text-white/50" : "text-cream",
+          isOn ? "text-night" : "text-cream",
         )}
       >
         {row.scope}
@@ -125,8 +85,8 @@ export function Offers({ content, arrow }: OffersProps) {
               )}
             >
               <span className="flex flex-none basis-offer-label items-end justify-between gap-3">
-                {price(row, index, isOn, false)}
-                {name(row, isOn, false)}
+                <OfferPrice price={row.price} from={content.from} index={index} seen={seen} isOn={isOn} offClassName="text-cream" />
+                {name(row, isOn)}
               </span>
               <span className="block flex-1">
                 <span

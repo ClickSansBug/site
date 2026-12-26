@@ -104,6 +104,13 @@ export function Ticket({ content, estimate, today, arrow }: TicketProps) {
     : new Set<string>();
   const lineClass = (line: PrintedLine) =>
     cn("tk-l", !before.has(line.key) && "neuf");
+  const renderLines = (lines: PrintedLine[]) =>
+    lines.map((line) => (
+      <div key={line.key} className={lineClass(line)}>
+        <span>{line.label}</span>
+        <span>{line.amount}</span>
+      </div>
+    ));
 
   // The date of the day, in the visitor's browser (the page is static).
   useEffect(() => {
@@ -192,12 +199,7 @@ export function Ticket({ content, estimate, today, arrow }: TicketProps) {
               {date}
             </p>
             <hr />
-            {sheet.lines.map((line) => (
-              <div key={line.key} className={lineClass(line)}>
-                <span>{line.label}</span>
-                <span>{line.amount}</span>
-              </div>
-            ))}
+            {renderLines(sheet.lines)}
             <hr />
             <div className="tk-total">
               <span>{content.total.label}</span>
@@ -207,19 +209,9 @@ export function Ticket({ content, estimate, today, arrow }: TicketProps) {
                 {content.total.suffix}
               </b>
             </div>
-            {sheet.payments.map((line) => (
-              <div key={line.key} className={lineClass(line)}>
-                <span>{line.label}</span>
-                <span>{line.amount}</span>
-              </div>
-            ))}
+            {renderLines(sheet.payments)}
             {sheet.subscription.length > 0 && <hr />}
-            {sheet.subscription.map((line) => (
-              <div key={line.key} className={lineClass(line)}>
-                <span>{line.label}</span>
-                <span>{line.amount}</span>
-              </div>
-            ))}
+            {renderLines(sheet.subscription)}
             <div className="tk-bulletin">
               <p className="tb-t">{content.receipt.title}</p>
               <div className="tb-l">

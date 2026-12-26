@@ -30,6 +30,10 @@ import { REDUCED_MOTION_QUERY } from "@/hooks/use-media-query";
 import { useQuoteRequest } from "@/hooks/use-quote-request";
 import { cn } from "@/utils/cn";
 
+import { AntiSpamFields } from "./AntiSpamFields";
+import { NoScriptNotice } from "./NoScriptNotice";
+import { QuoteSendButton } from "./QuoteSendButton";
+
 type LetterFormProps = { content: typeof contactContent; arrow: string };
 
 type Blank = {
@@ -108,7 +112,6 @@ export function LetterForm({ content, arrow }: LetterFormProps) {
   const [signature, setSignature] = useState("");
   const [chosenFormula, setChosenFormula] = useState<string | null>(null);
   const [folded, setFolded] = useState(false);
-  const shownAt = useRef<HTMLInputElement>(null);
 
   const pickFocus = useCallback(
     (fieldErrors: QuoteRequestFieldErrors) =>
@@ -130,11 +133,6 @@ export function LetterForm({ content, arrow }: LetterFormProps) {
     chosenFormula ??
     (estimate ? content.ticketFormulaChoice[estimate.f] : undefined) ??
     content.defaultFormula;
-
-  // Moment the form is displayed, for the minimum delay (backend: DISPLAYED_AT_FIELD "jeton").
-  useEffect(() => {
-    if (shownAt.current) shownAt.current.value = String(Date.now());
-  }, []);
 
   // Sent: the letter folds into the envelope (class « part »), then the thanks message shows.
   useEffect(() => {
@@ -189,11 +187,7 @@ export function LetterForm({ content, arrow }: LetterFormProps) {
           value={estimate ? toEstimationField(estimate) : ""}
           readOnly
         />
-        {/* No defaultValue: on a hidden input React would reset the value set on mount at every render (wiring E1, FI modification 2026-12-26). */}
-        <input ref={shownAt} type="hidden" name="jeton" />
-        <div aria-hidden="true" className="hidden">
-          <input name="adresse" tabIndex={-1} autoComplete="off" />
-        </div>
+        <AntiSpamFields />
         <div className="lettre">
           <p className="bonjour">{letter.hello}</p>
           <p>
@@ -297,37 +291,15 @@ export function LetterForm({ content, arrow }: LetterFormProps) {
             {letter.signOff} <em className="sig">{signature}</em>
           </p>
           <div className="ct-envoi">
-            <button
-              type="submit"
-              disabled={quote.isPending}
+            <QuoteSendButton
+              label={letter.send}
+              sending={content.sending}
+              arrow={arrow}
+              isPending={quote.isPending}
               className="group hidden cursor-pointer items-center justify-between gap-10 rounded-button border-0 bg-green px-5 py-4.5 text-fs-closing-button-phone font-semibold text-night disabled:cursor-default js:flex"
-            >
-              {quote.isPending ? (
-                content.sending
-              ) : (
-                <>
-                  {letter.send}{" "}
-                  <span
-                    aria-hidden="true"
-                    className="block transition-transform duration-300 ease-spring group-hover:translate-x-1.5"
-                  >
-                    {arrow}
-                  </span>
-                </>
-              )}
-            </button>
-            <noscript>
-              <p>
-                {content.noScript.start}
-                <a
-                  href={content.noScript.email.href}
-                  className="text-cream underline"
-                >
-                  {content.noScript.email.label}
-                </a>
-                {content.noScript.end}
-              </p>
-            </noscript>
+              nudge="hover"
+            />
+            <NoScriptNotice content={content.noScript} />
             <p id={messageId} role="alert" hidden={!message}>
               {message && (
                 <TextWithLink

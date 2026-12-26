@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 
 import { TextWithLink } from "@/components/ui/TextWithLink";
 import type { contactContent } from "@/config/content/contact";
@@ -12,6 +12,10 @@ import {
 } from "@/features/quote-request";
 import { useQuoteRequest } from "@/hooks/use-quote-request";
 import { cn } from "@/utils/cn";
+
+import { AntiSpamFields } from "./AntiSpamFields";
+import { NoScriptNotice } from "./NoScriptNotice";
+import { QuoteSendButton } from "./QuoteSendButton";
 
 type PhoneQuoteFormProps = { content: typeof contactContent; arrow: string };
 
@@ -30,7 +34,6 @@ export function PhoneQuoteForm({ content, arrow }: PhoneQuoteFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const idPrefix = useId();
   const [formula, setFormula] = useState(content.defaultFormula);
-  const shownAt = useRef<HTMLInputElement>(null);
 
   // Focus on the first field in error, in the order of the screen.
   const pickFocus = useCallback(
@@ -41,11 +44,6 @@ export function PhoneQuoteForm({ content, arrow }: PhoneQuoteFormProps) {
     [phoneForm],
   );
   const quote = useQuoteRequest(formRef, pickFocus);
-
-  // Moment the form is displayed, for the minimum delay (backend: DISPLAYED_AT_FIELD "jeton").
-  useEffect(() => {
-    if (shownAt.current) shownAt.current.value = String(Date.now());
-  }, []);
 
   const field =
     "border-cream/60 text-fs-input focus:border-green text-cream block border-0 border-b-(length:--spacing-line) bg-transparent px-0 pt-2 pb-2.5 outline-none focus:border-b-(length:--spacing-input-focus)";
@@ -92,11 +90,7 @@ export function PhoneQuoteForm({ content, arrow }: PhoneQuoteFormProps) {
       >
         <input type="hidden" name="formule" value={formula} readOnly />
         <input type="hidden" name="estimation" defaultValue="" />
-        {/* No defaultValue: on a hidden input React would reset the value set on mount at every render (wiring E1, FI modification 2026-12-26). */}
-        <input ref={shownAt} type="hidden" name="jeton" />
-        <div aria-hidden="true" className="hidden">
-          <input name="adresse" tabIndex={-1} autoComplete="off" />
-        </div>
+        <AntiSpamFields />
         <fieldset className="mt-7 border-0 p-0">
           <legend className="float-left w-full pb-3 text-fs-legend font-semibold">
             {phoneForm.choiceLegend}
@@ -173,37 +167,18 @@ export function PhoneQuoteForm({ content, arrow }: PhoneQuoteFormProps) {
             />
           )}
         </p>
-        <button
-          type="submit"
-          disabled={quote.isPending}
+        <QuoteSendButton
+          label={phoneForm.send}
+          sending={content.sending}
+          arrow={arrow}
+          isPending={quote.isPending}
           className="group mt-7 hidden w-full cursor-pointer items-center justify-between rounded-button border-0 bg-green px-5 py-4.5 text-fs-send-phone font-semibold text-night disabled:cursor-default js:flex"
-        >
-          {quote.isPending ? (
-            content.sending
-          ) : (
-            <>
-              {phoneForm.send}{" "}
-              <span
-                aria-hidden="true"
-                className="block transition-transform duration-300 ease-spring group-active:translate-x-1.5"
-              >
-                {arrow}
-              </span>
-            </>
-          )}
-        </button>
-        <noscript>
-          <p className="mt-7 text-fs-closing-text-phone">
-            {content.noScript.start}
-            <a
-              href={content.noScript.email.href}
-              className="text-cream underline"
-            >
-              {content.noScript.email.label}
-            </a>
-            {content.noScript.end}
-          </p>
-        </noscript>
+          nudge="active"
+        />
+        <NoScriptNotice
+          content={content.noScript}
+          className="mt-7 text-fs-closing-text-phone"
+        />
         <p className="mt-3.5 text-fs-note-phone">{content.privacyNote}</p>
       </form>
     </>

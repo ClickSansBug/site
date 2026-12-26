@@ -6,7 +6,7 @@ import { EMAIL_SENDER } from "@/config/email";
 import { resend } from "@/lib/resend";
 import { describeError, logError } from "@/services/logger";
 
-export type EmailMessage = {
+type EmailMessage = {
   to: string;
   replyTo: string;
   subject: string;

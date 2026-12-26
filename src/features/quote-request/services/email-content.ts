@@ -6,7 +6,7 @@ import type { QuoteRequestData } from "../schemas/quote-request";
 
 /** Texts of both emails (clarifications.md › Emails), shared by HTML and text versions. */
 
-export type NotificationRow = {
+type NotificationRow = {
   label: string;
   value: string;
   /** The email row is a mailto: link in HTML. */

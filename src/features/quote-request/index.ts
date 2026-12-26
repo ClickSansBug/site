@@ -25,4 +25,5 @@ export type {
   QuoteRequestValidation,
 } from "./types";
 export { getLetterError } from "./utils/letter-error";
+export { readQuoteRequestInput } from "./utils/read-form-data";
 export { validateQuoteRequest } from "./utils/validate";

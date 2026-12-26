@@ -2,9 +2,10 @@
 
 import { type ReactNode, useState } from "react";
 
+import { ChevronIcon } from "@/components/ui/ChevronIcon";
 import { cn } from "@/utils/cn";
 
-export type LightAccordionItem = { id: string; head: ReactNode; body: ReactNode };
+type LightAccordionItem = { id: string; head: ReactNode; body: ReactNode };
 
 type LightAccordionProps = {
   items: LightAccordionItem[];
@@ -52,9 +53,7 @@ export function LightAccordion({ items, className, headClassName }: LightAccordi
                   isOn ? "bg-night rotate-180 text-white" : "text-chevron shadow-row-toggle",
                 )}
               >
-                <svg viewBox="0 0 10 10" className="size-2.5">
-                  <path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                </svg>
+                <ChevronIcon />
               </span>
             </button>
             <div

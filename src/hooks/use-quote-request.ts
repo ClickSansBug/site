@@ -12,8 +12,8 @@ import {
 import { ESTIMATE_STORAGE_KEY } from "@/features/estimate";
 import {
   type QuoteRequestFieldErrors,
-  type QuoteRequestInput,
   type QuoteRequestState,
+  readQuoteRequestInput,
   sendQuoteRequest,
   validateQuoteRequest,
   type VisibleField,
@@ -21,7 +21,7 @@ import {
 import { trackQuoteSent } from "@/services/analytics";
 
 /** General errors shown at the errors spot (doc/backend-report.md › sendQuoteRequest). */
-export type QuoteGeneralError = "TOO_FAST" | "SEND_FAILED";
+type QuoteGeneralError = "TOO_FAST" | "SEND_FAILED";
 
 type QuoteErrors = {
   fieldErrors: QuoteRequestFieldErrors;
@@ -31,26 +31,9 @@ type QuoteErrors = {
 const NO_ERRORS: QuoteErrors = { fieldErrors: {}, general: null };
 
 /** Picks the field that receives the focus when the form has field errors. */
-export type FocusPicker = (
+type FocusPicker = (
   fieldErrors: QuoteRequestFieldErrors,
 ) => VisibleField | null;
-
-const text = (formData: FormData, name: string): string => {
-  const value = formData.get(name);
-  return typeof value === "string" ? value : "";
-};
-
-function readInput(formData: FormData): QuoteRequestInput {
-  return {
-    nom: text(formData, "nom"),
-    ent: text(formData, "ent"),
-    formule: text(formData, "formule"),
-    projet: text(formData, "projet"),
-    email: text(formData, "email"),
-    tel: text(formData, "tel"),
-    estimation: text(formData, "estimation"),
-  };
-}
 
 function errorsOf(state: QuoteRequestState): QuoteErrors {
   if (!state || state.success) return NO_ERRORS;
@@ -120,7 +103,7 @@ export function useQuoteRequest(
     event.preventDefault();
     if (isPending) return;
     const formData = new FormData(event.currentTarget);
-    const result = validateQuoteRequest(readInput(formData));
+    const result = validateQuoteRequest(readQuoteRequestInput(formData));
     setEdited([]);
     if (!result.ok) {
       const local: QuoteErrors = result.tampered

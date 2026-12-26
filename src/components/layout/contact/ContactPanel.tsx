@@ -74,7 +74,7 @@ export function ContactPanel({
         {/* Thanks, once a form is sent (pages-tel.css / pages-ordi.css .f-merci ; Réponses aux questions de wiring, Q1). */}
         <p
           role="status"
-          className="mt-7 hidden text-fs-thanks font-semibold group-has-[[data-sent]]/contact:block desk:col-start-2 desk:row-span-2 desk:row-start-1 desk:m-0 desk:animate-rise-thanks desk:self-center desk:text-fs-thanks-desk"
+          className="mt-7 hidden text-fs-thanks font-semibold group-has-[[data-sent]]/contact:block desk:col-start-2 desk:row-span-2 desk:row-start-1 desk:m-0 desk:animate-rise-thanks desk:self-center desk:text-fs-thanks-desk" // integration-allow: DOM attribute selector of the thanks message (group-has-[[data-sent]]), not a style value
         >
           {content.sentMessage.start}{" "}
           <em className="block font-regular text-green">
